@@ -149,7 +149,7 @@
     <section class="marques" aria-label="Marques présentes en boutique">
       <div class="bande-marques">
         <ul class="defile-piste" id="marques">
-          <li>Louis Vuitton</li><li>Gucci</li><li>Celine</li><li>Cartier</li><li>Rolex</li><li>Xerjoff</li><li>Amouage</li><li>Roja Parfums</li><li>Narciso Rodriguez</li><li>John Dalia</li><li>Yves Saint Laurent</li>
+          <li>Louis Vuitton</li><li>Gucci</li><li>Celine</li><li>Cartier</li><li>Rolex</li><li>Xerjoff</li><li>Amouage</li><li>Roja Parfums</li><li>Narciso Rodriguez</li><li>John Dalia</li><li>Yves Saint Laurent</li><li>Armani Privé</li><li>Bvlgari</li><li>Calvin Klein</li><li>Carolina Herrera</li><li>Chanel</li><li>Chopard</li><li>Christian Louboutin</li><li>Dior</li><li>Dolce &amp; Gabbana</li><li>Elizabeth Arden</li><li>Giorgio Armani</li><li>Givenchy</li><li>Guerlain</li><li>Hermès</li><li>Hugo Boss</li><li>Issey Miyake</li><li>Jean Paul Gaultier</li><li>Kenzo</li><li>Lanvin</li><li>Paco Rabanne</li><li>Philipp Plein</li><li>Prada</li><li>Tom Ford</li><li>Valentino</li><li>Van Cleef &amp; Arpels</li><li>Versace</li><li>Victoria's Secret</li>
         </ul>
       </div>
     </section>
@@ -609,7 +609,9 @@ document.querySelectorAll('.k2').forEach(k => k.innerHTML = '<span>' + 'K2'.repe
 (function () {
   const ul = document.getElementById('marques');
   if (!ul) return;
+  const n = ul.children.length;
   [...ul.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c); });
+  ul.style.animationDuration = (n * 4.4) + 's';   // vitesse constante quelle que soit la longueur de la liste (11 marques = 48 s)
 })();
 // Apparitions au défilement : chaque bloc monte en fondu une seule fois, en cascade dans son groupe
 (function () {
