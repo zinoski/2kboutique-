@@ -300,7 +300,8 @@ p{max-width:65ch}
   .hero > *,.faq > *,.contact > *{min-width:0} /* sans ça, les rangées défilantes élargissent la page */
   .hero{align-items:start}
   /* la vitrine 3D passe en premier : c'est le moment fort, il doit être visible dès l'ouverture */
-  .vitrine{order:-1;min-height:0;aspect-ratio:1/1;margin-inline:calc(var(--marge) * -1);margin-top:-32px}
+  /* largeur explicite : avec aspect-ratio + container-type, Safari (iPhone) ne l'étire pas et la réduit à quelques pixels */
+  .vitrine{order:-1;min-height:0;aspect-ratio:1/1;width:calc(100% + var(--marge) * 2);justify-self:stretch;margin-inline:calc(var(--marge) * -1);margin-top:-32px}
   .diapo-photo{width:46cqw;translate:0 6cqw}
   .diapo-mot{translate:0 -26cqw}
   .vitrine-ctrl{padding:14px 16px}
