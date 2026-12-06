@@ -439,3 +439,64 @@ p{max-width:65ch}
 .marques-note{margin:-8px 0 20px;color:var(--texte-2);max-width:60ch}
 @media (max-width:860px){.parcourir span{min-width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .revele,.js h2.revele{opacity:1;transform:none;clip-path:none}.defile-piste{flex-wrap:wrap;width:auto;justify-content:center;gap:12px 48px;padding:0 var(--marge)}.defile-piste li{padding:0}.defile-piste li::after{display:none}.defile-piste [aria-hidden]{display:none}}
+
+/* ======================================================================
+   Panier (tiroir à droite) : sélection envoyée en un message WhatsApp
+   ====================================================================== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.panier-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;margin-left:auto;padding:0;background:transparent;color:var(--texte);border:1px solid var(--trait-fort);cursor:pointer;transition:border-color .15s var(--sortie),color .15s var(--sortie)}
+.panier-btn:hover{border-color:var(--accent);color:var(--accent)}
+.panier-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.panier-nb{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:var(--sur-accent);font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.panier-nb[hidden]{display:none}
+.panier-nb.bump{animation:panier-bump .35s var(--sortie)}
+@keyframes panier-bump{40%{transform:scale(1.35)}}
+.nav + .panier-btn{margin-left:0}
+
+.produit-ajout{margin-top:14px;width:100%;min-height:44px;padding:0 16px;background:transparent;color:var(--texte);border:1px solid var(--trait-fort);font:inherit;font-size:.9rem;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background-color .15s var(--sortie),color .15s var(--sortie),border-color .15s var(--sortie),transform .1s var(--sortie)}
+.produit-ajout:hover{background:var(--texte);color:var(--surface);border-color:var(--texte)}
+.produit-ajout:active{transform:scale(.98)}
+.produit-ajout.fait{background:var(--accent);border-color:var(--accent);color:var(--sur-accent)}
+
+.panier{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);max-width:100%;height:100%;max-height:100%;padding:0;border:0;background:var(--surface);color:var(--texte);display:none;flex-direction:column;overscroll-behavior:contain}
+.panier[open]{display:flex;animation:panier-entre .35s var(--sortie)}
+.panier::backdrop{background:rgba(17,17,17,.45);animation:panier-fond .35s var(--sortie)}
+@keyframes panier-entre{from{transform:translateX(100%)}}
+@keyframes panier-fond{from{opacity:0}}
+html.panier-ouvert{overflow:hidden}
+.panier-tete{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--trait)}
+.panier-tete h2{font-size:1.25rem;letter-spacing:-.02em}
+.panier-fermer{display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid var(--trait-fort);color:var(--texte);cursor:pointer}
+.panier-fermer:hover{border-color:var(--accent);color:var(--accent)}
+.panier-fermer svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.panier-liste{flex:1;overflow-y:auto;list-style:none;margin:0;padding:8px 24px}
+.panier-article{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--trait)}
+.panier-photo{aspect-ratio:4/5;background:var(--surface-ph);overflow:hidden}
+.panier-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.panier-nom{font-weight:700;margin:2px 0}
+.panier-prix{font-size:.9rem;color:var(--texte-2);font-variant-numeric:tabular-nums}
+.panier-qte{display:inline-flex;align-items:center;margin-top:10px;border:1px solid var(--trait-fort)}
+.panier-qte button{width:40px;height:40px;padding:0;background:transparent;border:0;color:var(--texte);font-size:1.1rem;cursor:pointer}
+.panier-qte button:hover{color:var(--accent)}
+.panier-qte span{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.panier-suppr{padding:6px 0;background:none;border:0;color:var(--texte-3);font:inherit;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.panier-suppr:hover{color:var(--accent)}
+.panier-vide{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:var(--texte-2)}
+.panier-retour{font-weight:700;color:var(--lien)}
+.panier.est-vide .panier-vide{display:flex}
+.panier.est-vide .panier-liste,.panier.est-vide .panier-pied{display:none}
+.panier-pied{padding:20px 24px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--trait);background:var(--surface-2)}
+.panier-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem}
+.panier-total b{font-variant-numeric:tabular-nums}
+.panier-note{margin:8px 0 16px;font-size:.85rem;color:var(--texte-3)}
+.panier-envoyer{width:100%}
+.panier-vider{display:block;margin:12px auto 0;padding:8px;background:none;border:0;color:var(--texte-3);font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.panier-vider:hover{color:var(--accent)}
+@media (max-width:860px){
+  .panier-btn{margin-left:auto}
+  .panier-btn + .btn-petit{margin-left:0}
+}
+@media (max-width:420px){
+  .header .btn-petit.js-wa{display:none} /* le bouton WhatsApp flottant reste visible ; place pour le panier */
+}
+@media (prefers-reduced-motion:reduce){.panier[open],.panier::backdrop{animation:none}}

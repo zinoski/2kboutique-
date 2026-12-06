@@ -90,6 +90,10 @@
       <a href="#faq">Questions</a>
       <a href="#contact">Nous trouver</a>
     </nav>
+    <button type="button" class="panier-btn" id="panier-btn" aria-haspopup="dialog" aria-controls="panier" aria-label="Panier, vide">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+      <span class="panier-nb" id="panier-nb" hidden>0</span>
+    </button>
     <a class="btn btn-petit js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
   </header>
@@ -287,6 +291,26 @@
     </section>
   </main>
 
+  <!-- Panier : la sélection est envoyée en un seul message WhatsApp ; disponibilité et prix confirmés par la boutique -->
+  <dialog class="panier" id="panier" aria-labelledby="panier-titre">
+    <div class="panier-tete">
+      <h2 id="panier-titre">Votre panier</h2>
+      <button type="button" class="panier-fermer" id="panier-fermer" aria-label="Fermer le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <ul class="panier-liste" id="panier-liste"></ul>
+    <div class="panier-vide" id="panier-vide">
+      <p>Votre panier est vide.</p>
+      <a href="#catalogue" class="panier-retour" id="panier-retour">Voir le catalogue <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="panier-pied" id="panier-pied">
+      <p class="panier-total"><span>Total</span><b id="panier-total"></b></p>
+      <p class="panier-note">Nous confirmons la disponibilité et le prix sur WhatsApp, puis vous récupérez votre commande à la boutique de Hydra.</p>
+      <a class="btn panier-envoyer" id="panier-envoyer" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>Envoyer ma commande sur WhatsApp</a>
+      <button type="button" class="panier-vider" id="panier-vider">Vider le panier</button>
+    </div>
+  </dialog>
+  <p class="sr-only" id="panier-annonce" aria-live="polite"></p>
+
   <footer class="footer">
     <div class="k2 k2-pied" aria-hidden="true"></div>
     <a href="#" class="footer-logo" aria-label="Maison 2K, haut de page"><img src="images/logo-horizontal-alabastre.png" alt="Maison 2K" width="152" height="56"></a>
@@ -355,9 +379,101 @@ function afficher(cat, anime) {
         <h3>${esc(ok(p.nom) ? p.nom : p.marque)}</h3>
         ${p.prix ? `<p class="produit-prix">${esc(p.prix)} DA</p>` : ''}
       </a>
+      <button type="button" class="produit-ajout" data-cle="${esc(cleProduit(p))}">Ajouter au panier</button>
     </article>`).join('') || '<p class="vide">Aucun article dans cette catégorie pour le moment.</p>';
   chargerPhotos(grille);
 }
+
+// ----------------------------------------------------------------------
+// Panier : gardé dans le navigateur (localStorage), envoyé en un seul message WhatsApp.
+// Pas de paiement en ligne : la boutique confirme disponibilité et prix, retrait à Hydra.
+// ----------------------------------------------------------------------
+function cleProduit(p) { return [p.cat, p.marque, p.nom].join('|'); }
+const Panier = (() => {
+  const CLE = 'maison2k-panier';
+  const dlg = document.getElementById('panier'), liste = document.getElementById('panier-liste');
+  const btn = document.getElementById('panier-btn'), nb = document.getElementById('panier-nb');
+  const annonce = document.getElementById('panier-annonce');
+  const nomDe = p => [p.marque, p.nom].filter(ok).join(' ') || LIBELLES[p.cat] || 'Article';
+  const prixDe = p => { const n = parseInt(String(p.prix).replace(/\D/g, ''), 10); return isNaN(n) ? null : n; };
+  const da = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' DA';
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { items = []; }
+  // un article retiré du catalogue disparaît aussi du panier
+  const produit = cle => PRODUITS.find(p => cleProduit(p) === cle);
+  items = items.filter(it => it && produit(it.cle) && it.q > 0);
+  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(items)); } catch (e) {} };
+  const total = () => items.reduce((s, it) => s + it.q, 0);
+
+  const message = () => 'Bonjour Maison 2K, je souhaite commander :\n'
+    + items.map(it => `- ${it.q} × ${nomDe(produit(it.cle))}`).join('\n')
+    + '\nPouvez-vous me confirmer la disponibilité et le prix ? Merci.';
+
+  function rendre() {
+    const n = total();
+    nb.textContent = n; nb.hidden = n === 0;
+    btn.setAttribute('aria-label', n ? `Panier, ${n} article${n > 1 ? 's' : ''}` : 'Panier, vide');
+    dlg.classList.toggle('est-vide', n === 0);
+    liste.innerHTML = items.map(it => {
+      const p = produit(it.cle), nom = nomDe(p), px = prixDe(p);
+      return `<li class="panier-article">
+        <div class="panier-photo">${p.photo ? `<img src="images/${esc(p.photo)}" alt="" loading="lazy" decoding="async">` : ''}</div>
+        <div class="panier-infos">
+          ${ok(p.marque) && ok(p.nom) ? `<p class="produit-marque">${esc(p.marque)}</p>` : ''}
+          <p class="panier-nom">${esc(ok(p.nom) ? p.nom : nom)}</p>
+          <p class="panier-prix">${px !== null ? da(px * it.q) : 'Prix sur demande'}</p>
+          <div class="panier-qte">
+            <button type="button" data-act="moins" data-cle="${esc(it.cle)}" aria-label="Retirer un ${esc(nom)}">−</button>
+            <span aria-label="Quantité">${it.q}</span>
+            <button type="button" data-act="plus" data-cle="${esc(it.cle)}" aria-label="Ajouter un ${esc(nom)}">+</button>
+          </div>
+        </div>
+        <button type="button" class="panier-suppr" data-act="suppr" data-cle="${esc(it.cle)}" aria-label="Supprimer ${esc(nom)} du panier">Supprimer</button>
+      </li>`;
+    }).join('');
+    // total en dinars seulement si tous les articles ont un prix ; sinon la boutique le confirme
+    const prix = items.map(it => { const px = prixDe(produit(it.cle)); return px === null ? null : px * it.q; });
+    document.getElementById('panier-total').textContent = !items.length ? '' :
+      prix.every(x => x !== null) ? da(prix.reduce((a, b) => a + b, 0)) : 'Confirmé sur WhatsApp';
+    document.getElementById('panier-envoyer').href = n ? wa(message()) : '#';
+  }
+  function changer(cle, delta) {
+    const it = items.find(x => x.cle === cle);
+    if (it) it.q = Math.max(0, it.q + delta); else if (delta > 0) items.push({ cle, q: delta });
+    items = items.filter(x => x.q > 0); sauver(); rendre();
+  }
+  function ouvrir() { if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('panier-ouvert'); } }
+  function fermer() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', () => document.documentElement.classList.remove('panier-ouvert'));
+  btn.addEventListener('click', ouvrir);
+  document.getElementById('panier-fermer').addEventListener('click', fermer);
+  document.getElementById('panier-retour').addEventListener('click', fermer);
+  dlg.addEventListener('click', e => { if (e.target === dlg) fermer(); });   // clic sur le fond
+  liste.addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const cle = b.dataset.cle, nom = nomDe(produit(cle));
+    if (b.dataset.act === 'plus') changer(cle, 1);
+    else if (b.dataset.act === 'moins') changer(cle, -1);
+    else { changer(cle, -Infinity); annonce.textContent = `${nom} retiré du panier.`; }
+    if (!items.length) document.getElementById('panier-fermer').focus();
+  });
+  document.getElementById('panier-vider').addEventListener('click', () => {
+    items = []; sauver(); rendre(); annonce.textContent = 'Panier vidé.'; document.getElementById('panier-fermer').focus();
+  });
+  // bouton « Ajouter au panier » des fiches (délégation : la grille est redessinée par les filtres)
+  grille.addEventListener('click', e => {
+    const b = e.target.closest('.produit-ajout'); if (!b) return;
+    changer(b.dataset.cle, 1);
+    const p = produit(b.dataset.cle);
+    annonce.textContent = `${nomDe(p)} ajouté au panier.`;
+    b.textContent = 'Ajouté'; b.classList.add('fait');
+    clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = 'Ajouter au panier'; b.classList.remove('fait'); }, 1600);
+    nb.classList.remove('bump'); void nb.offsetWidth; nb.classList.add('bump');
+  });
+  addEventListener('storage', e => { if (e.key === CLE) { try { items = JSON.parse(e.newValue) || []; } catch (er) { items = []; } rendre(); } });
+  rendre();
+  return { ouvrir };
+})();
 
 // Affiche la photo si le fichier existe ; sinon l'emplacement reste visible
 function chargerPhotos(racine) {
