@@ -778,5 +778,159 @@
    "vanille",
    "vétiver"
   ]
+ },
+ "parfums/penhaligons-liquid-love.webp": {
+  "tete": [
+   "baie rose",
+   "gingembre",
+   "curcuma"
+  ],
+  "coeur": [
+   "noisette verte",
+   "rose",
+   "piment"
+  ],
+  "fond": [
+   "cashmeran",
+   "bois de santal",
+   "musc"
+  ]
+ },
+ "parfums/penhaligons-eau-the-audacity.webp": {
+  "tete": [
+   "poivre noir",
+   "fleur d'oranger",
+   "élémi"
+  ],
+  "coeur": [
+   "safran",
+   "encens",
+   "absolue de rose"
+  ],
+  "fond": [
+   "vanille",
+   "cuir",
+   "ambre gris"
+  ]
+ },
+ "parfums/lancome-oud-bouquet.webp": {
+  "notes": [
+   "rose",
+   "oud",
+   "praliné"
+  ]
+ },
+ "parfums/kilian-angels-share.webp": {
+  "notes": [
+   "cognac",
+   "cannelle",
+   "chêne",
+   "fève tonka",
+   "bois de santal",
+   "praliné",
+   "vanille"
+  ]
+ },
+ "parfums/uniquee-akdeniz.webp": {
+  "tete": [
+   "notes marines",
+   "pamplemousse",
+   "citron"
+  ],
+  "coeur": [
+   "ananas",
+   "thym",
+   "myrte",
+   "pomme",
+   "lavande",
+   "fleurs blanches"
+  ],
+  "fond": [
+   "cuir",
+   "cèdre",
+   "musc",
+   "bois de santal",
+   "patchouli",
+   "vanille",
+   "ambre"
+  ]
+ },
+ "parfums/uniquee-ocean-the-rive.webp": {
+  "tete": [
+   "notes marines",
+   "bergamote",
+   "mandarine",
+   "pamplemousse"
+  ],
+  "coeur": [
+   "basilic",
+   "camomille bleue",
+   "armoise"
+  ],
+  "fond": [
+   "bois de cachemire",
+   "patchouli",
+   "vanille",
+   "musc",
+   "ambre"
+  ]
+ },
+ "parfums/mab-aldebaran.webp": {
+  "tete": [
+   "absolue de tubéreuse"
+  ],
+  "coeur": [
+   "paprika",
+   "maté"
+  ],
+  "fond": [
+   "fève tonka"
+  ]
+ },
+ "parfums/mab-b683.webp": {
+  "notes": [
+   "safran",
+   "poivre noir",
+   "noix de muscade",
+   "feuille de violette",
+   "cuir",
+   "bois de santal",
+   "patchouli",
+   "mousse de chêne"
+  ]
+ },
+ "parfums/pdm-perseus.webp": {
+  "notes": [
+   "bergamote",
+   "pamplemousse",
+   "bourgeon de cassis",
+   "géranium",
+   "vétiver",
+   "bois ambrés"
+  ]
+ },
+ "parfums/initio-sugar-blast.webp": {
+  "tete": [
+   "lavande",
+   "noix de coco"
+  ],
+  "coeur": [
+   "praliné",
+   "rhum"
+  ],
+  "fond": [
+   "vanille",
+   "cashmeran",
+   "ambroxan"
+  ]
+ },
+ "parfums/gucci-intense-oud.webp": {
+  "notes": [
+   "encens",
+   "poivre noir",
+   "oud",
+   "cèdre",
+   "cuir"
+  ]
  }
 }
