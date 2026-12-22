@@ -731,5 +731,52 @@
    "bois de santal",
    "akigalawood"
   ]
+ },
+ "parfums/dior-ambre-nuit.webp": {
+  "notes": [
+   "ambre",
+   "rose"
+  ]
+ },
+ "parfums/dior-eden-roc.webp": {
+  "notes": [
+   "sel marin",
+   "fleurs blanches",
+   "pin"
+  ]
+ },
+ "parfums/kilian-black-phantom.webp": {
+  "tete": [
+   "rhum",
+   "caramel"
+  ],
+  "coeur": [
+   "café"
+  ],
+  "fond": [
+   "accord cyanure",
+   "canne à sucre",
+   "bois de santal"
+  ]
+ },
+ "parfums/kilian-straight-to-heaven.webp": {
+  "notes": [
+   "rhum",
+   "fruits secs",
+   "noix de muscade",
+   "patchouli",
+   "cèdre",
+   "vanille"
+  ]
+ },
+ "parfums/kilian-intoxicated.webp": {
+  "notes": [
+   "café moka",
+   "cardamome",
+   "cannelle",
+   "noix de muscade",
+   "vanille",
+   "vétiver"
+  ]
  }
 }
