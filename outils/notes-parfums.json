@@ -1,0 +1,735 @@
+{
+ "parfums/creed-aventus.webp": {
+  "tete": [
+   "bergamote",
+   "cassis",
+   "pomme",
+   "citron",
+   "poivre rose"
+  ],
+  "coeur": [
+   "ananas",
+   "patchouli",
+   "jasmin"
+  ],
+  "fond": [
+   "bouleau",
+   "musc",
+   "mousse de chêne",
+   "ambroxan"
+  ]
+ },
+ "parfums/chanel-n5-eau-de-parfum.webp": {
+  "tete": [
+   "aldéhydes",
+   "ylang-ylang",
+   "néroli",
+   "bergamote",
+   "pêche"
+  ],
+  "coeur": [
+   "iris",
+   "jasmin",
+   "rose",
+   "muguet"
+  ],
+  "fond": [
+   "santal",
+   "mousse de chêne",
+   "vanille",
+   "patchouli",
+   "vétiver"
+  ]
+ },
+ "parfums/chanel-coco-mademoiselle.webp": {
+  "tete": [
+   "orange"
+  ],
+  "coeur": [
+   "jasmin",
+   "rose de mai"
+  ],
+  "fond": [
+   "patchouli",
+   "vétiver"
+  ]
+ },
+ "parfums/dior-jasmin-des-anges.webp": {
+  "notes": [
+   "jasmin",
+   "abricot",
+   "miel"
+  ]
+ },
+ "parfums/ysl-muse.webp": {
+  "tete": [
+   "encens",
+   "lavande Ourika",
+   "sauge sclarée"
+  ],
+  "coeur": [
+   "concrète d'iris",
+   "absolue d'ambrette",
+   "absolue de vanille Bourbon"
+  ],
+  "fond": [
+   "accord encre",
+   "accord bois ambrés"
+  ]
+ },
+ "parfums/matiere-premiere-vanilla-powder.webp": {
+  "tete": [
+   "poudre de noix de coco",
+   "héliotrope"
+  ],
+  "coeur": [
+   "vanille de Madagascar"
+  ],
+  "fond": [
+   "absolu de vanille",
+   "musc blanc",
+   "palo santo",
+   "fève tonka",
+   "noix de coco"
+  ]
+ },
+ "parfums/byredo-oud-immortel.webp": {
+  "tete": [
+   "encens",
+   "cardamome",
+   "limoncello"
+  ],
+  "coeur": [
+   "bois de rose du Brésil",
+   "papyrus",
+   "patchouli"
+  ],
+  "fond": [
+   "mousse de chêne",
+   "feuilles de tabac",
+   "oud"
+  ]
+ },
+ "parfums/dolce-gabbana-devotion.webp": {
+  "tete": [
+   "citron confit"
+  ],
+  "coeur": [
+   "fleur d'oranger",
+   "rhum"
+  ],
+  "fond": [
+   "vanille de Madagascar"
+  ]
+ },
+ "parfums/tom-ford-noir-extreme.webp": {
+  "tete": [
+   "mandarine",
+   "néroli",
+   "safran",
+   "cardamome",
+   "noix de muscade"
+  ],
+  "coeur": [
+   "accord kulfi",
+   "fleur d'oranger",
+   "rose",
+   "jasmin"
+  ],
+  "fond": [
+   "ambre",
+   "bois de santal",
+   "vanille"
+  ]
+ },
+ "parfums/gucci-flora-gorgeous.webp": {
+  "tete": [
+   "mandarine"
+  ],
+  "coeur": [
+   "jasmin grandiflorum",
+   "magnolia"
+  ],
+  "fond": [
+   "santal"
+  ]
+ },
+ "parfums/guerlain-santal-royal.webp": {
+  "tete": [
+   "néroli",
+   "jasmin"
+  ],
+  "coeur": [
+   "pêche",
+   "rose",
+   "cannelle"
+  ],
+  "fond": [
+   "santal",
+   "cuir",
+   "oud",
+   "ambre",
+   "musc"
+  ]
+ },
+ "parfums/dior-poison.webp": {
+  "tete": [
+   "prune",
+   "baies sauvages",
+   "coriandre",
+   "anis",
+   "bois de rose du Brésil"
+  ],
+  "coeur": [
+   "tubéreuse",
+   "encens",
+   "miel blanc",
+   "cannelle",
+   "opoponax",
+   "oeillet",
+   "jasmin",
+   "fleur d'oranger",
+   "rose"
+  ],
+  "fond": [
+   "vanille",
+   "ambre",
+   "santal",
+   "héliotrope",
+   "musc",
+   "vétiver",
+   "cèdre de Virginie"
+  ]
+ },
+ "parfums/jean-paul-gaultier-le-beau-le-parfum.webp": {
+  "tete": [
+   "ananas",
+   "iris",
+   "gingembre",
+   "cyprès"
+  ],
+  "coeur": [
+   "noix de coco",
+   "notes boisées"
+  ],
+  "fond": [
+   "fève tonka",
+   "bois de santal",
+   "ambre",
+   "ambre gris"
+  ]
+ },
+ "parfums/essential-parfums-bois-imperial.webp": {
+  "tete": [
+   "basilic thaï",
+   "baie de Timut"
+  ],
+  "coeur": [
+   "vétiver",
+   "notes boisées"
+  ],
+  "fond": [
+   "akigalawood",
+   "patchouli",
+   "ambrofix"
+  ]
+ },
+ "parfums/ysl-blouse.webp": {
+  "tete": [
+   "galbanum",
+   "bergamote",
+   "poivre rose"
+  ],
+  "coeur": [
+   "essence de rose",
+   "Rosyfolia"
+  ],
+  "fond": [
+   "angélique",
+   "musc",
+   "cashmeran"
+  ]
+ },
+ "parfums/givenchy-gentleman.webp": {
+  "tete": [
+   "absolu de whisky",
+   "bergamote"
+  ],
+  "coeur": [
+   "iris",
+   "châtaigne",
+   "benjoin"
+  ],
+  "fond": [
+   "cèdre",
+   "vétiver",
+   "patchouli"
+  ]
+ },
+ "parfums/maison-francis-kurkdjian-absolue-pour-le-matin.webp": {
+  "notes": [
+   "bergamote",
+   "néroli",
+   "citron",
+   "thym blanc",
+   "violette",
+   "lavande"
+  ]
+ },
+ "parfums/jean-paul-gaultier-le-beau.webp": {
+  "tete": [
+   "bergamote"
+  ],
+  "coeur": [
+   "bois de coco"
+  ],
+  "fond": [
+   "fève tonka"
+  ]
+ },
+ "parfums/dolce-gabbana-q.webp": {
+  "tete": [
+   "citron",
+   "orange sanguine",
+   "jasmin"
+  ],
+  "coeur": [
+   "cerise",
+   "héliotrope"
+  ],
+  "fond": [
+   "musc",
+   "cèdre"
+  ]
+ },
+ "parfums/dolce-gabbana-the-one.webp": {
+  "tete": [
+   "pêche",
+   "litchi",
+   "mandarine",
+   "bergamote"
+  ],
+  "coeur": [
+   "lys",
+   "prune",
+   "jasmin",
+   "muguet"
+  ],
+  "fond": [
+   "vanille",
+   "ambre",
+   "musc",
+   "vétiver"
+  ]
+ },
+ "parfums/emporio-armani-stronger-with-you-parfum.webp": {
+  "tete": [
+   "poivre rose",
+   "mandarine"
+  ],
+  "coeur": [
+   "lavande",
+   "sauge",
+   "cannelle"
+  ],
+  "fond": [
+   "vanille",
+   "cuir",
+   "accord marron glacé",
+   "cèdre"
+  ]
+ },
+ "parfums/guerlain-habit-rouge.webp": {
+  "tete": [
+   "bergamote",
+   "citron",
+   "orange",
+   "citron vert"
+  ],
+  "coeur": [
+   "rose",
+   "œillet",
+   "santal",
+   "cannelle",
+   "patchouli",
+   "jasmin",
+   "cèdre"
+  ],
+  "fond": [
+   "vanille",
+   "cuir",
+   "benjoin",
+   "ambre",
+   "labdanum",
+   "mousse de chêne"
+  ]
+ },
+ "parfums/guerlain-cruel-gardenia.webp": {
+  "tete": [
+   "pêche",
+   "rose",
+   "néroli"
+  ],
+  "coeur": [
+   "ylang-ylang",
+   "violette",
+   "musc blanc"
+  ],
+  "fond": [
+   "fève tonka",
+   "vanille",
+   "santal"
+  ]
+ },
+ "parfums/guerlain-jasmin-bonheur.webp": {
+  "tete": [
+   "bergamote",
+   "abricot"
+  ],
+  "coeur": [
+   "jasmin",
+   "rose",
+   "osmanthus"
+  ],
+  "fond": [
+   "iris",
+   "vétiver",
+   "mousse"
+  ]
+ },
+ "parfums/ysl-gold.webp": {
+  "tete": [
+   "bergamote",
+   "poivre rose",
+   "accord poire"
+  ],
+  "coeur": [
+   "absolue de jasmin sambac",
+   "absolue de tubéreuse",
+   "ylang-ylang"
+  ],
+  "fond": [
+   "coeur de patchouli",
+   "accord boisé ambré",
+   "muscs"
+  ]
+ },
+ "parfums/ysl-caban.webp": {
+  "tete": [
+   "poivre rose",
+   "poivre noir",
+   "élémi"
+  ],
+  "coeur": [
+   "oliban",
+   "osmanthus"
+  ],
+  "fond": [
+   "santal",
+   "fève tonka",
+   "patchouli"
+  ]
+ },
+ "parfums/byredo-byredo-oliver-peoples.webp": {
+  "tete": [
+   "citron de Californie",
+   "baies de genièvre"
+  ],
+  "coeur": [
+   "beurre d'iris",
+   "patchouli"
+  ],
+  "fond": [
+   "muscs",
+   "accord sable chaud",
+   "hélichryse"
+  ]
+ },
+ "parfums/calvin-klein-ck-one.webp": {
+  "tete": [
+   "cédrat",
+   "notes vertes",
+   "bergamote",
+   "mandarine",
+   "ananas",
+   "cardamome",
+   "papaye"
+  ],
+  "coeur": [
+   "muguet",
+   "jasmin",
+   "violette",
+   "rose",
+   "noix de muscade",
+   "freesia",
+   "racine d'iris"
+  ],
+  "fond": [
+   "accord vert",
+   "musc",
+   "cèdre",
+   "thé vert",
+   "santal",
+   "mousse de chêne",
+   "ambre"
+  ]
+ },
+ "parfums/matiere-premiere-metal-lavender.webp": {
+  "tete": [
+   "lavandin"
+  ],
+  "coeur": [
+   "lavande"
+  ],
+  "fond": [
+   "muscs",
+   "cashmeran"
+  ]
+ },
+ "parfums/matiere-premiere-falcon-leather.webp": {
+  "tete": [
+   "safran"
+  ],
+  "coeur": [
+   "goudron de bouleau"
+  ],
+  "fond": [
+   "benjoin",
+   "ciste labdanum",
+   "oud"
+  ]
+ },
+ "parfums/issey-miyake-le-sel-d-issey.webp": {
+  "tete": [
+   "accord sel",
+   "gingembre",
+   "encens"
+  ],
+  "coeur": [
+   "algue",
+   "vétiver"
+  ],
+  "fond": [
+   "accord ambré",
+   "cèdre",
+   "mousse de chêne"
+  ]
+ },
+ "parfums/orto-parisi-megamare.webp": {
+  "tete": [
+   "bergamote",
+   "citron"
+  ],
+  "coeur": [
+   "algues",
+   "calone",
+   "hédione"
+  ],
+  "fond": [
+   "musc",
+   "ambroxan",
+   "cèdre"
+  ]
+ },
+ "parfums/givenchy-foudroyant.webp": {
+  "tete": [
+   "feuille de cèdre du Canada"
+  ],
+  "coeur": [
+   "baume de Tolu",
+   "labdanum"
+  ],
+  "fond": [
+   "oud"
+  ]
+ },
+ "parfums/givenchy-faux-semblant.webp": {
+  "tete": [
+   "angélique",
+   "encens"
+  ],
+  "coeur": [
+   "fleur d'oranger",
+   "santal"
+  ],
+  "fond": [
+   "santal",
+   "oud",
+   "patchouli",
+   "vétiver"
+  ]
+ },
+ "parfums/fragrance-du-bois-oud-noir-coffret-velours-rouge.webp": {
+  "tete": [
+   "bergamote",
+   "cardamome"
+  ],
+  "coeur": [
+   "rose",
+   "jasmin"
+  ],
+  "fond": [
+   "oud",
+   "safran",
+   "santal",
+   "patchouli",
+   "ambre",
+   "vanille",
+   "musc"
+  ]
+ },
+ "parfums/fragrance-du-bois-amber-coffret-satin-rose.webp": {
+  "tete": [
+   "bergamote",
+   "mandarine",
+   "poivre noir",
+   "cannelle"
+  ],
+  "coeur": [
+   "néroli",
+   "rose",
+   "cassis",
+   "patchouli"
+  ],
+  "fond": [
+   "benjoin",
+   "baume du Pérou",
+   "oud",
+   "musc"
+  ]
+ },
+ "parfums/mancera-hindu-kush.webp": {
+  "tete": [
+   "encens",
+   "épices",
+   "cannabis",
+   "labdanum"
+  ],
+  "coeur": [
+   "patchouli",
+   "notes boisées"
+  ],
+  "fond": [
+   "ambre",
+   "musc blanc",
+   "bois de gaïac",
+   "vanille"
+  ]
+ },
+ "parfums/callisto-african-gold.webp": {
+  "tete": [
+   "ananas",
+   "safran",
+   "caramel"
+  ],
+  "coeur": [
+   "coumarine",
+   "miel"
+  ],
+  "fond": [
+   "vanille",
+   "ambre",
+   "fève tonka"
+  ]
+ },
+ "parfums/callisto-paris-coeur-de-patchouli.webp": {
+  "tete": [
+   "menthe",
+   "cardamome",
+   "poivre",
+   "cannelle"
+  ],
+  "coeur": [
+   "oliban",
+   "patchouli",
+   "vétiver",
+   "rose"
+  ],
+  "fond": [
+   "bois sec",
+   "ciste",
+   "cuir"
+  ]
+ },
+ "parfums/collection-prestige-imperial.webp": {
+  "tete": [
+   "absolue de rose centifolia",
+   "essence de rose bulgare"
+  ],
+  "coeur": [
+   "ambre gris",
+   "poivre noir",
+   "safran"
+  ],
+  "fond": [
+   "bois de oud"
+  ]
+ },
+ "parfums/elizabeth-arden-green-tea.webp": {
+  "tete": [
+   "citron vert",
+   "bergamote",
+   "thé noir de Ceylan"
+  ],
+  "coeur": [
+   "lys",
+   "orchidée",
+   "jasmin",
+   "thé vert"
+  ],
+  "fond": [
+   "ambre",
+   "narcisse",
+   "notes boisées"
+  ]
+ },
+ "parfums/elizabeth-arden-sunflowers.webp": {
+  "tete": [
+   "lierre",
+   "nénuphar",
+   "poire"
+  ],
+  "coeur": [
+   "violette",
+   "jasmin",
+   "hortensia"
+  ],
+  "fond": [
+   "cèdre",
+   "vanille",
+   "musc"
+  ]
+ },
+ "parfums/cartier-pasha-de-cartier-coffret.webp": {
+  "notes": [
+   "agrumes verts",
+   "ambre",
+   "cèdre"
+  ]
+ },
+ "parfums/gucci-coffret-flora-flacon-vaporisateur-de-sac.webp": {
+  "tete": [
+   "duo de vanille"
+  ],
+  "coeur": [
+   "orchidée vanille"
+  ],
+  "fond": [
+   "accord ozonique"
+  ]
+ },
+ "parfums/kenzo-coffret-kenzo-homme.webp": {
+  "tete": [
+   "accord marin",
+   "poivre rose"
+  ],
+  "coeur": [
+   "accord bois de figuier",
+   "vétiver"
+  ],
+  "fond": [
+   "bois de santal",
+   "akigalawood"
+  ]
+ }
+}

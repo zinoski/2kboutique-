@@ -84,7 +84,7 @@
       <img src="images/logo-horizontal-rouge.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="#univers">Catalogue</a>
+      <a href="#catalogue">Catalogue</a>
       <a href="#commander">Commander</a>
       <a href="#guides">Guides</a>
       <a href="#faq">Questions</a>
@@ -154,17 +154,6 @@
       </div>
     </section>
 
-    <!-- 3. Univers : grille à tailles variables, chaque case filtre le catalogue -->
-    <section class="univers" id="univers">
-      <h2>Ce que vous trouverez dans notre boutique de Hydra</h2>
-      <div class="bento">
-        <button type="button" class="tuile tuile-parfums ph" data-filtre="parfums" data-src="images/univers-parfums.jpg"><span class="tuile-nom">Parfums</span></button>
-        <button type="button" class="tuile tuile-lunettes ph" data-filtre="lunettes" data-src="images/univers-lunettes.jpg"><span class="tuile-nom">Lunettes</span></button>
-        <button type="button" class="tuile tuile-bijoux ph" data-filtre="bijoux" data-src="images/univers-bijoux.jpg"><span class="tuile-nom">Bijoux</span></button>
-        <!-- À remettre quand les photos existent (images/univers-montres.jpg, images/univers-sacs.jpg) : une tuile Montres et une tuile Sacs & bagagerie, sur le modèle des trois ci-dessus. Les catégories restent accessibles par les filtres du catalogue. -->
-      </div>
-    </section>
-
     <!-- 4. Catalogue -->
     <section class="catalogue" id="catalogue">
       <div class="catalogue-tete">
@@ -178,9 +167,27 @@
           <button type="button" data-cat="sacs" aria-pressed="false">Sacs & bagagerie</button>
         </div>
       </div>
-      <div class="produits" id="produits" aria-live="polite"></div>
+      <div class="souscoll" id="souscoll" role="group" aria-label="Sous-collections de parfums"></div>
+      <div class="outils">
+        <div class="genres" id="genres" role="group" aria-label="Filtrer par genre">
+          <button type="button" data-genre="" aria-pressed="true">Tous</button>
+          <button type="button" data-genre="femme" aria-pressed="false">Femme</button>
+          <button type="button" data-genre="homme" aria-pressed="false">Homme</button>
+          <button type="button" data-genre="mixte" aria-pressed="false">Mixte</button>
+        </div>
+        <p class="resultat" id="resultat" aria-live="polite"></p>
+        <label class="tri">Trier par
+          <select id="tri">
+            <option value="">Notre sélection</option>
+            <option value="marque">Marque, A à Z</option>
+            <option value="nom">Nom, A à Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="produits" id="produits"></div>
+      <button type="button" class="btn voir-plus" id="voir-plus" hidden>Voir plus</button>
       <noscript><p>Catalogue : parfums Xerjoff, Narciso Rodriguez, Amouage et Roja Parfums ; montres Rolex ; lunettes John Dalia et Celine ; bijoux ; sacs Yves Saint Laurent. Prix et disponibilité sur WhatsApp au 0559 809 072.</p></noscript>
-      <p class="note">Prix et disponibilité sur <a class="js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>. Un modèle qui n'est pas affiché ? Envoyez-nous sa photo.</p>
+      <p class="note">Prix et disponibilité sur <a class="js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>. Un modèle qui n'est pas affiché ? Envoyez-nous sa photo. Visuels de mise en scène : l'article peut varier selon l'édition.</p>
       <nav class="parcourir" aria-label="Parcourir par univers et par marque">
         <p><span>Par univers</span><a href="univers/parfums.html">Parfums</a><a href="univers/parfums-en-decant.html">Parfums en décant</a><a href="univers/montres.html">Montres</a><a href="univers/lunettes.html">Lunettes</a><a href="univers/bijoux.html">Bijoux</a><a href="univers/sacs-et-bagagerie.html">Sacs et bagagerie</a></p>
         <p><span>Par marque</span><a href="marques/xerjoff.html">Xerjoff</a><a href="marques/amouage.html">Amouage</a><a href="marques/roja-parfums.html">Roja Parfums</a><a href="marques/narciso-rodriguez.html">Narciso Rodriguez</a><a href="marques/john-dalia.html">John Dalia</a><a href="marques/celine.html">Celine</a><a href="marques/yves-saint-laurent.html">Yves Saint Laurent</a><a href="marques/index.html"><strong>Toutes nos marques</strong></a></p>
@@ -336,44 +343,95 @@ const WHATSAPP = '213559809072';
 // cat : parfums | montres | lunettes | bijoux | sacs (sacs et bagagerie)
 // photo : fichier dans le dossier images/ (laisser '' tant qu'il n'y a pas de photo)
 // prix : laisser '' pour afficher « Prix sur demande »
+// ancienne : ancienne photo de la boutique, retirée du site (à remettre dans photo pour réafficher l'article)
+// genre : femme | homme | mixte (facultatif ; vide = visible seulement dans « Tous »)
+// coll : sous-collections de parfums, parmi floraux, frais, boises, ambres, coffrets
+// Après toute modification de la liste : python outils/generer-fiches.py (recrée les pages de produits/)
+// desc : description courte (facultatif) — notes vérifiées auprès des marques ou de revendeurs reconnus
 // Les lignes ci-dessous sont des emplacements vides à remplacer.
 const PRODUITS = [
-  // Marques et noms relevés sur les photos du compte Instagram. Prix : à compléter.
-  { cat: 'parfums',  marque: 'Xerjoff',            nom: 'Coro',                    prix: '', photo: 'p-xerjoff-coro.jpg' },
-  { cat: 'parfums',  marque: 'Narciso Rodriguez',  nom: 'Bleu Noir for him',       prix: '', photo: 'p-narciso-bleu-noir.jpg' },
-  { cat: 'parfums',  marque: 'Amouage',            nom: 'Guidance 46',             prix: '', photo: 'p-amouage-guidance-46.jpg' },
-  { cat: 'parfums',  marque: 'Roja Parfums',       nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-roja.jpg' },
-  { cat: 'parfums',  marque: 'Xerjoff',            nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-xerjoff.jpg' },
+  // Parfums : visuels de mise en scène créés d'après les photos de la boutique. Prix : à compléter.
+  { cat: 'parfums', marque: 'Creed', nom: 'Aventus', prix: '', photo: 'parfums/creed-aventus.webp', genre: 'homme', coll: ['frais'], desc: 'Chypré fruité. Ananas, cassis et bergamote, sur un fond de bouleau, de musc et de mousse de chêne.' },
+  { cat: 'parfums', marque: 'Chanel', nom: 'N°5 Eau de Parfum', prix: '', photo: 'parfums/chanel-n5-eau-de-parfum.webp', genre: 'femme', coll: ['floraux'], desc: 'Floral aldéhydé. Aldéhydes et ylang-ylang, puis rose et jasmin, sur un fond de santal et de vanille.' },
+  { cat: 'parfums', marque: 'Chanel', nom: 'Coco Mademoiselle', prix: '', photo: 'parfums/chanel-coco-mademoiselle.webp', genre: 'femme', coll: ['floraux', 'ambres'], desc: 'Ambré floral. Orange vive, jasmin et rose de mai, sur un fond de patchouli et de vétiver.' },
+  { cat: 'parfums', marque: 'Dior', nom: 'Jasmin des Anges', prix: '', photo: 'parfums/dior-jasmin-des-anges.webp', genre: 'mixte', coll: ['floraux'], desc: 'Floral. Un jasmin solaire, adouci par l\'abricot et le miel.' },
+  { cat: 'parfums', marque: 'Yves Saint Laurent', nom: 'Muse', prix: '', photo: 'parfums/ysl-muse.webp', genre: 'mixte', coll: ['ambres'], desc: 'Ambré. Encens, lavande et sauge, puis iris et vanille, autour d\'un accord encre.' },
+  { cat: 'parfums', marque: 'Matière Première', nom: 'Vanilla Powder', prix: '', photo: 'parfums/matiere-premiere-vanilla-powder.webp', genre: 'mixte', coll: ['ambres'], desc: 'Extrait de parfum. Vanille de Madagascar, poudre de coco et héliotrope, sur des muscs blancs et du palo santo.' },
+  { cat: 'parfums', marque: 'Byredo', nom: 'Oud Immortel', prix: '', photo: 'parfums/byredo-oud-immortel.webp', genre: 'mixte', coll: ['boises'], desc: 'Boisé. Encens et cardamome, puis papyrus et patchouli, sur un fond d\'oud, de tabac et de mousse de chêne.' },
+  { cat: 'parfums', marque: 'Dolce & Gabbana', nom: 'Devotion', prix: '', photo: 'parfums/dolce-gabbana-devotion.webp', genre: 'femme', coll: ['ambres'], desc: 'Gourmand vanillé. Citron confit, fleur d\'oranger et vanille de Madagascar.' },
+  { cat: 'parfums', marque: 'Tom Ford', nom: 'Noir Extreme', prix: '', photo: 'parfums/tom-ford-noir-extreme.webp', genre: 'homme', coll: ['ambres'], desc: 'Ambré épicé. Cardamome, safran et mandarine, cœur gourmand de kulfi, fond d\'ambre, de santal et de vanille.' },
+  { cat: 'parfums', marque: 'Gucci', nom: 'Flora Gorgeous Jasmine', prix: '', photo: 'parfums/gucci-flora-gorgeous.webp', genre: 'femme', coll: ['floraux'], desc: 'Floral. Mandarine, jasmin et magnolia, sur un fond de santal.' },
+  { cat: 'parfums', marque: 'Guerlain', nom: 'Santal Royal', prix: '', photo: 'parfums/guerlain-santal-royal.webp', genre: 'mixte', coll: ['boises'], desc: 'Boisé oriental. Néroli et jasmin, puis pêche, rose et cannelle, sur un fond de santal, d\'oud et de cuir.' },
+  { cat: 'parfums', marque: 'Dior', nom: 'Poison', prix: '', photo: 'parfums/dior-poison.webp', genre: 'femme', coll: ['floraux', 'ambres'], desc: 'Oriental floral, créé en 1985. Prune et baies sauvages, tubéreuse et épices, fond de vanille, d\'ambre et de santal.' },
+  { cat: 'parfums', marque: 'Jean Paul Gaultier', nom: 'Le Beau Le Parfum', prix: '', photo: 'parfums/jean-paul-gaultier-le-beau-le-parfum.webp', genre: 'homme', coll: ['boises'], desc: 'Boisé ambré. Ananas et gingembre, noix de coco, puis fève tonka, santal et ambre.' },
+  { cat: 'parfums', marque: 'Essential Parfums', nom: 'Bois Impérial', prix: '', photo: 'parfums/essential-parfums-bois-imperial.webp', genre: 'mixte', coll: ['boises'], desc: 'Boisé aromatique, signé Quentin Bisch. Basilic thaï et baie de Timut, vétiver, patchouli et bois ambrés.' },
+  { cat: 'parfums', marque: 'Yves Saint Laurent', nom: 'Blouse', prix: '', photo: 'parfums/ysl-blouse.webp', genre: 'mixte', coll: ['floraux'], desc: 'Floral. Galbanum et poivre rose, une rose fraîche au cœur, sur un fond de musc et d\'angélique.' },
+  { cat: 'parfums', marque: 'Givenchy', nom: 'Gentleman', prix: '', photo: 'parfums/givenchy-gentleman.webp', genre: 'homme', coll: ['boises'], desc: 'Boisé ambré. Whisky et bergamote, iris et châtaigne, sur un fond de cèdre et de vétiver.' },
+  { cat: 'parfums', marque: 'Maison Francis Kurkdjian', nom: 'Absolue Pour le Matin', prix: '', photo: 'parfums/maison-francis-kurkdjian-absolue-pour-le-matin.webp', genre: 'mixte', coll: ['frais'], desc: 'Fraîcheur d\'agrumes et d\'aromates. Bergamote, citron et néroli, thym blanc, lavande et violette.' },
+  // Montres, lunettes, bijoux, sacs. Prix et modèles à compléter.
   { cat: 'montres',  marque: 'Rolex',              nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '' },
+  { cat: 'sacs', marque: 'Dior', nom: 'Sac Saddle', prix: '', photo: 'sacs/dior-sac-saddle.webp', desc: 'Sac bandoulière en cuir grainé bleu marine, rabat aux lignes courbes de la selle.' },
+  { cat: 'sacs', marque: 'Louis Vuitton', nom: 'Pochette Monogram', prix: '', photo: 'sacs/louis-vuitton-pochette-monogram.webp', desc: 'Pochette zippée en toile Monogram, plaque et chaîne dorées.' },
+  { cat: 'sacs', marque: 'Louis Vuitton', nom: 'Trousse Damier', prix: '', photo: 'sacs/louis-vuitton-trousse-damier.webp', desc: 'Trousse zippée en toile Damier brune.' },
   { cat: 'lunettes', marque: 'John Dalia',         nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-john-dalia.jpg' },
   { cat: 'lunettes', marque: 'Celine',             nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-celine.jpg' },
   { cat: 'bijoux',   marque: '[Marque]',           nom: 'Colliers et chaînes',     prix: '', photo: 'p-chaines.jpg' },
-  { cat: 'sacs',     marque: 'Yves Saint Laurent', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-ysl.jpg' },
-  // Relevés sur les photos HD de la visite Matterport (décembre 2026) : marque lisible sur l'article. Prix et modèles à compléter.
-  { cat: 'parfums', marque: 'Jean Paul Gaultier', nom: 'Le Male, Le Beau, Scandal', prix: '', photo: 'p-mp-jpg-le-male.jpg' },
-  { cat: 'parfums', marque: 'Dior', nom: 'Poison', prix: '', photo: 'p-mp-dior-poison.jpg' },
-  { cat: 'parfums', marque: 'Emporio Armani', nom: 'Stronger With You', prix: '', photo: 'p-mp-armani-stronger.jpg' },
-  { cat: 'parfums', marque: 'Chanel', nom: 'Bleu de Chanel', prix: '', photo: 'p-mp-bleu-de-chanel.jpg' },
-  { cat: 'parfums', marque: 'Paco Rabanne', nom: '1 Million', prix: '', photo: 'p-mp-1-million.jpg' },
-  { cat: 'parfums', marque: 'Givenchy', nom: 'Gentleman', prix: '', photo: 'p-mp-givenchy-gentleman.jpg' },
-  { cat: 'parfums', marque: 'Guerlain', nom: 'Habit Rouge', prix: '', photo: 'p-mp-habit-rouge.jpg' },
-  { cat: 'parfums', marque: 'Gucci', nom: 'Coffret Flora', prix: '', photo: 'p-mp-gucci-flora.jpg' },
-  { cat: 'parfums', marque: 'Kenzo', nom: 'Coffret', prix: '', photo: 'p-mp-kenzo-coffret.jpg' },
-  { cat: 'parfums', marque: 'Zilli', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-mp-zilli.jpg' },
-  { cat: 'parfums', marque: 'Tom Ford', nom: 'Ombré Leather, Rose Exposed, Neroli Portofino', prix: '', photo: 'p-mp-tom-ford.jpg' },
-  { cat: 'parfums', marque: 'Dolce & Gabbana', nom: 'Velvet', prix: '', photo: 'p-mp-dg-velvet.jpg' },
-  { cat: 'parfums', marque: 'Armani Privé', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-mp-armani-prive.jpg' },
-  { cat: 'parfums', marque: 'BDK Parfums', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-mp-bdk.jpg' },
-  { cat: 'parfums', marque: 'Fragrance du Bois', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-mp-fragrance-du-bois.jpg' },
+  { cat: 'sacs',     marque: 'Yves Saint Laurent', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-ysl.jpg' },
   { cat: 'lunettes', marque: 'FRED', nom: 'Lunettes de vue', prix: '', photo: 'p-mp-fred-lunettes.jpg' },
   { cat: 'lunettes', marque: 'Cartier', nom: 'Lunettes et étuis', prix: '', photo: 'p-mp-cartier-lunettes.jpg' },
   { cat: 'bijoux', marque: '[Marque]', nom: 'Bracelets et manchettes dorés', prix: '', photo: 'p-mp-bracelets.jpg' },
-  { cat: 'parfums', marque: 'Creed', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-mp-creed.jpg' },
-  { cat: 'sacs', marque: 'Louis Vuitton', nom: 'Trousse Damier et pochette Monogram', prix: '', photo: 'p-mp-louis-vuitton.jpg' },
-  { cat: 'parfums', marque: 'Yves Saint Laurent', nom: 'Le Vestiaire des Parfums', prix: '', photo: 'p-mp-ysl-vestiaire.jpg' },
-  { cat: 'parfums', marque: 'Kilian', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: 'p-mp-kilian.jpg' },
-  { cat: 'parfums', marque: 'Matière Première', nom: 'Vanilla Powder, Metal Lavender, Falcon Leather', prix: '', photo: 'p-mp-matiere-premiere.jpg' },
-  { cat: 'parfums', marque: 'Bvlgari', nom: 'Man in Black', prix: '', photo: 'p-mp-bvlgari-man-in-black.jpg' },
+  { cat: 'sacs', marque: 'Louis Vuitton', nom: 'Trousse Damier et pochette Monogram', prix: '', photo: '', ancienne: 'p-mp-louis-vuitton.jpg' },
+  // Parfums, suite
+  { cat: 'parfums', marque: 'Jean Paul Gaultier', nom: 'Le Beau', prix: '', photo: 'parfums/jean-paul-gaultier-le-beau.webp', genre: 'homme', coll: ['frais', 'boises'], desc: 'Boisé frais. Bergamote, bois de coco et fève tonka.' },
+  { cat: 'parfums', marque: 'Dolce & Gabbana', nom: 'Q', prix: '', photo: 'parfums/dolce-gabbana-q.webp', genre: 'femme', coll: ['frais'], desc: 'Fruité boisé. Citron et orange sanguine, cerise et héliotrope, sur un fond de musc et de cèdre.' },
+  { cat: 'parfums', marque: 'Dolce & Gabbana', nom: 'The One', prix: '', photo: 'parfums/dolce-gabbana-the-one.webp', genre: 'femme', coll: ['floraux', 'ambres'], desc: 'Oriental floral. Pêche, litchi et mandarine, puis lys et jasmin, sur un fond de vanille et d\'ambre.' },
+  { cat: 'parfums', marque: 'Emporio Armani', nom: 'Stronger With You Parfum', prix: '', photo: 'parfums/emporio-armani-stronger-with-you-parfum.webp', genre: 'homme', coll: ['ambres'], desc: 'Ambré cuiré. Poivre rose et mandarine, lavande et sauge, sur un fond de vanille, de cuir et de marron glacé.' },
+  { cat: 'parfums', marque: 'Guerlain', nom: 'Habit Rouge', prix: '', photo: 'parfums/guerlain-habit-rouge.webp', genre: 'homme', coll: ['ambres'], desc: 'Créé en 1965. Agrumes et épices, sur un fond de vanille, de cuir et d\'ambre.' },
+  { cat: 'parfums', marque: 'Guerlain', nom: 'Cruel Gardénia', prix: '', photo: 'parfums/guerlain-cruel-gardenia.webp', coll: ['floraux'], desc: 'L\'Art & La Matière. Floral poudré : pêche et rose, ylang-ylang, sur un fond de musc blanc, de vanille et de santal.' },
+  { cat: 'parfums', marque: 'Guerlain', nom: 'Jasmin Bonheur', prix: '', photo: 'parfums/guerlain-jasmin-bonheur.webp', coll: ['floraux'], desc: 'L\'Art & La Matière. Floral fruité : abricot, jasmin, rose et osmanthus, sur une touche d\'iris.' },
+  { cat: 'parfums', marque: 'Yves Saint Laurent', nom: 'Gold Supreme Bouquet', prix: '', photo: 'parfums/ysl-gold.webp', genre: 'mixte', coll: ['floraux'], desc: 'Floral. Bergamote et poire, jasmin, tubéreuse et ylang-ylang, sur un fond de patchouli et de bois ambrés.' },
+  { cat: 'parfums', marque: 'Yves Saint Laurent', nom: 'Caban', prix: '', photo: 'parfums/ysl-caban.webp', genre: 'mixte', coll: ['ambres'], desc: 'Poivre rose et poivre noir, encens et osmanthus, puis fève tonka, santal et patchouli.' },
+  { cat: 'parfums', marque: 'Byredo', nom: 'Oliver Peoples', prix: '', photo: 'parfums/byredo-byredo-oliver-peoples.webp', genre: 'mixte', coll: ['frais'], desc: 'Né de la collaboration avec le lunetier. Citron de Californie et genièvre, iris et patchouli, muscs et accord sable chaud.' },
+  { cat: 'parfums', marque: 'Calvin Klein', nom: 'CK One', prix: '', photo: 'parfums/calvin-klein-ck-one.webp', genre: 'mixte', coll: ['frais'], desc: 'Mixte, créé en 1994. Bergamote, mandarine et cardamome, fleurs légères et thé vert, sur un fond de musc et de cèdre.' },
+  { cat: 'parfums', marque: 'Matière Première', nom: 'Metal Lavender', prix: '', photo: 'parfums/matiere-premiere-metal-lavender.webp', coll: ['frais'], desc: 'La lavande en version métallique et propre : lavandin, lavande, muscs et cashmeran.' },
+  { cat: 'parfums', marque: 'Matière Première', nom: 'Falcon Leather', prix: '', photo: 'parfums/matiere-premiere-falcon-leather.webp', genre: 'mixte', coll: ['boises'], desc: 'Extrait de parfum. Cuir fumé : safran et bouleau, sur un fond de benjoin, de ciste et d\'oud.' },
+  { cat: 'parfums', marque: 'Issey Miyake', nom: 'Le Sel d\'Issey', prix: '', photo: 'parfums/issey-miyake-le-sel-d-issey.webp', coll: ['frais'], desc: 'Boisé marin. Accord salé et gingembre, algue et vétiver, sur un fond de cèdre et d\'ambre.' },
+  { cat: 'parfums', marque: 'Orto Parisi', nom: 'Megamare', prix: '', photo: 'parfums/orto-parisi-megamare.webp', coll: ['frais'], desc: 'Marin puissant. Bergamote et citron, algues, sur un fond de musc et de cèdre.' },
+  { cat: 'parfums', marque: 'Givenchy', nom: 'Foudroyant', prix: '', photo: 'parfums/givenchy-foudroyant.webp', coll: ['boises'], desc: 'La Collection Particulière. Feuille de cèdre, baume de tolu et labdanum, sur un fond d\'oud.' },
+  { cat: 'parfums', marque: 'Givenchy', nom: 'Faux Semblant', prix: '', photo: 'parfums/givenchy-faux-semblant.webp', coll: ['boises'], desc: 'La Collection Particulière. Boisé floral : encens et angélique, fleur d\'oranger et santal, sur un fond d\'oud.' },
+  { cat: 'parfums', marque: 'Fragrance du Bois', nom: 'Oud Noir Intense', prix: '', photo: 'parfums/fragrance-du-bois-oud-noir-coffret-velours-rouge.webp', genre: 'mixte', coll: ['boises', 'coffrets'], desc: 'Oriental épicé, en coffret velours. Cardamome et safran, rose et jasmin, sur un fond d\'oud, de santal et d\'ambre.' },
+  { cat: 'parfums', marque: 'Fragrance du Bois', nom: 'Amber Intense', prix: '', photo: 'parfums/fragrance-du-bois-amber-coffret-satin-rose.webp', genre: 'mixte', coll: ['ambres', 'coffrets'], desc: 'Ambré, en coffret velours. Mandarine et cannelle, rose, patchouli, puis benjoin, baume du Pérou et oud.' },
+  { cat: 'parfums', marque: 'Mancera', nom: 'Hindu Kush', prix: '', photo: 'parfums/mancera-hindu-kush.webp', genre: 'mixte', coll: ['boises'], desc: 'Boisé oriental. Encens et épices, patchouli, sur un fond d\'ambre, de gaïac et de vanille.' },
+  { cat: 'parfums', marque: 'Callisto', nom: 'African Gold', prix: '', photo: 'parfums/callisto-african-gold.webp', genre: 'mixte', coll: ['ambres'], desc: 'Extrait de parfum. Oriental vanillé : ananas, safran et caramel, miel, puis vanille et ambre.' },
+  { cat: 'parfums', marque: 'Callisto', nom: 'Cœur de Patchouli', prix: '', photo: 'parfums/callisto-paris-coeur-de-patchouli.webp', genre: 'mixte', coll: ['boises'], desc: 'Extrait de parfum. Menthe et épices, patchouli, encens et rose, sur un fond de bois secs et de cuir.' },
+  { cat: 'parfums', marque: 'Collection Prestige', nom: 'N°17 Impérial', prix: '', photo: 'parfums/collection-prestige-imperial.webp', genre: 'mixte', coll: ['floraux', 'boises'], desc: 'Oriental floral. Rose centifolia et rose bulgare, poivre noir et safran, sur un fond de bois de oud.' },
+  { cat: 'parfums', marque: 'Collection Prestige', nom: 'N°9 Sultan', prix: '', photo: 'parfums/collection-prestige-sultan.webp', genre: 'mixte', desc: 'Parfum de la maison Collection Prestige Paris. Ses notes se découvrent en boutique, à Hydra.' },
+  { cat: 'parfums', marque: 'Elizabeth Arden', nom: 'Green Tea Exotic', prix: '', photo: 'parfums/elizabeth-arden-green-tea.webp', genre: 'femme', coll: ['floraux', 'frais'], desc: 'Floral frais. Citron vert et bergamote, thé vert, orchidée et jasmin.' },
+  { cat: 'parfums', marque: 'Elizabeth Arden', nom: 'Sunflowers Summer Bloom', prix: '', photo: 'parfums/elizabeth-arden-sunflowers.webp', genre: 'femme', coll: ['floraux'], desc: 'Floral vert. Poire et nénuphar, violette et jasmin, sur un fond de cèdre et de musc.' },
+  { cat: 'parfums', marque: 'Rabanne', nom: '1 Million', prix: '', photo: 'parfums/rabanne-1-million.webp', genre: 'homme', desc: 'Le masculin de Rabanne, dans son flacon lingot d\'or. La version exacte vous est confirmée sur WhatsApp.' },
+  { cat: 'parfums', marque: 'Manel', nom: 'Pure Éclipse', prix: '', photo: 'parfums/manel-pure-eclipse.webp', desc: 'Parfum de la maison Manel Paris. Ses notes se découvrent en boutique, à Hydra.' },
+  { cat: 'parfums', marque: 'Manel', nom: 'Horizon Infini', prix: '', photo: 'parfums/manel-horizon-infini.webp', desc: 'Parfum de la maison Manel Paris. Ses notes se découvrent en boutique, à Hydra.' },
+  { cat: 'parfums', marque: 'Manel', nom: 'Illusion Exquise', prix: '', photo: 'parfums/manel-illusion-exquise.webp', desc: 'Parfum de la maison Manel Paris. Ses notes se découvrent en boutique, à Hydra.' },
+  { cat: 'parfums', marque: 'Manel', nom: 'Vanille Exaltante', prix: '', photo: 'parfums/manel-vanille-exaltante.webp', desc: 'Parfum de la maison Manel Paris. Ses notes se découvrent en boutique, à Hydra.' },
+  { cat: 'parfums', marque: 'Cartier', nom: 'Coffret Pasha de Cartier', prix: '', photo: 'parfums/cartier-pasha-de-cartier-coffret.webp', genre: 'homme', coll: ['boises', 'coffrets'], desc: 'Coffret : parfum, vaporisateur de sac et gel douche. Boisé aromatique : agrumes verts, ambre et cèdre.' },
+  { cat: 'parfums', marque: 'Gucci', nom: 'Coffret Flora', prix: '', photo: 'parfums/gucci-coffret-flora-flacon-vaporisateur-de-sac.webp', genre: 'femme', coll: ['ambres', 'coffrets'], desc: 'Coffret : parfum et vaporisateur de sac. Flora Gorgeous Orchid : orchidée vanille et note aérienne.' },
+  { cat: 'parfums', marque: 'Kenzo', nom: 'Coffret Kenzo Homme', prix: '', photo: 'parfums/kenzo-coffret-kenzo-homme.webp', genre: 'homme', coll: ['frais', 'coffrets'], desc: 'Coffret : parfum et gel douche. Boisé marin : accord marin et poivre rose, bois de figuier, vétiver et santal.' },
+  // Parfums photographiés en boutique (Instagram et visite Matterport). Modèles entre crochets : à compléter.
+  { cat: 'parfums',  marque: 'Xerjoff',            nom: 'Coro',                    prix: '', photo: '', ancienne: 'p-xerjoff-coro.jpg' },
+  { cat: 'parfums',  marque: 'Narciso Rodriguez',  nom: 'Bleu Noir for him',       prix: '', photo: '', ancienne: 'p-narciso-bleu-noir.jpg', genre: 'homme' },
+  { cat: 'parfums',  marque: 'Amouage',            nom: 'Guidance 46',             prix: '', photo: '', ancienne: 'p-amouage-guidance-46.jpg' },
+  { cat: 'parfums',  marque: 'Roja Parfums',       nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-roja.jpg' },
+  { cat: 'parfums',  marque: 'Xerjoff',            nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-xerjoff.jpg' },
+  { cat: 'parfums', marque: 'Jean Paul Gaultier', nom: 'Le Male, Scandal', prix: '', photo: '', ancienne: 'p-mp-jpg-le-male.jpg' },
+  { cat: 'parfums', marque: 'Chanel', nom: 'Bleu de Chanel', prix: '', photo: '', ancienne: 'p-mp-bleu-de-chanel.jpg', genre: 'homme' },
+  { cat: 'parfums', marque: 'Zilli', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-mp-zilli.jpg' },
+  { cat: 'parfums', marque: 'Tom Ford', nom: 'Ombré Leather, Rose Exposed, Neroli Portofino', prix: '', photo: '', ancienne: 'p-mp-tom-ford.jpg' },
+  { cat: 'parfums', marque: 'Dolce & Gabbana', nom: 'Velvet', prix: '', photo: '', ancienne: 'p-mp-dg-velvet.jpg' },
+  { cat: 'parfums', marque: 'Armani Privé', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-mp-armani-prive.jpg' },
+  { cat: 'parfums', marque: 'BDK Parfums', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-mp-bdk.jpg' },
+  { cat: 'parfums', marque: 'Creed', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-mp-creed.jpg' },
+  { cat: 'parfums', marque: 'Kilian', nom: '[Modèle — À COMPLÉTER]', prix: '', photo: '', ancienne: 'p-mp-kilian.jpg' },
+  { cat: 'parfums', marque: 'Bvlgari', nom: 'Man in Black', prix: '', photo: '', ancienne: 'p-mp-bvlgari-man-in-black.jpg', genre: 'homme' },
 ];
 
 // Horaires (heure d'Alger). 5 = vendredi. Sert au statut « Ouvert / Fermé ».
@@ -394,18 +452,75 @@ document.querySelectorAll('.js-wa').forEach(a => a.href = wa('Bonjour Maison 2K,
 
 // Catalogue
 const grille = document.getElementById('produits');
-function afficher(cat, anime) {
-  grille.innerHTML = VISIBLES.filter(p => cat === 'tous' || p.cat === cat).map((p, n) => `
-    <article class="produit${anime ? ' entre' : ''}" style="--i:${n}">
-      <a class="produit-lien" target="_blank" rel="noopener"
-         href="${wa('Bonjour Maison 2K, cet article est-il disponible ? ' + [p.marque, p.nom].filter(ok).join(' '))}">
+const plus = document.getElementById('voir-plus');
+const LOT = 24;   // articles affichés d'un coup ; « Voir plus » ajoute un lot
+let affiches = LOT;
+
+// Sous-collections de parfums : la vignette est un recadrage carré d'une photo d'article
+const SOUS = [
+  { id: 'floraux',  nom: 'Floraux',              photo: 'parfums/sous-floraux.webp' },
+  { id: 'frais',    nom: 'Frais et fruités',     photo: 'parfums/sous-frais.webp' },
+  { id: 'boises',   nom: 'Boisés et oud',        photo: 'parfums/sous-boises.webp' },
+  { id: 'ambres',   nom: 'Ambrés et vanillés',   photo: 'parfums/sous-ambres.webp' },
+  { id: 'coffrets', nom: 'Coffrets',             photo: 'parfums/sous-coffrets.webp' },
+];
+// Filtres en cours ; gardés dans l'adresse pour retrouver sa liste en revenant d'une fiche
+const etat = { cat: 'tous', genre: '', coll: '', tri: '' };
+const slug = p => [p.marque, p.nom].filter(ok).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || p.cat + '-' + p.photo.replace(/^p-(mp-)?|\.\w+$/g, '');
+const nomTri = p => ok(p.nom) ? p.nom : p.marque;
+function choisir() {
+  const l = VISIBLES.filter(p => (etat.cat === 'tous' || p.cat === etat.cat)
+    && (!etat.genre || p.genre === etat.genre)
+    && (!etat.coll || (p.coll || []).includes(etat.coll)));
+  // une marque ou un modèle encore à compléter passe en fin de liste
+  const cle = etat.tri === 'marque' ? p => (ok(p.marque) ? '' : '\uffff') + p.marque + ' ' + nomTri(p) : p => (ok(p.nom) ? '' : '\uffff') + nomTri(p);
+  return etat.tri ? l.sort((a, b) => cle(a).localeCompare(cle(b), 'fr', { numeric: true })) : l;
+}
+function outils(n) {
+  const parfums = etat.cat === 'tous' || etat.cat === 'parfums';
+  document.getElementById('souscoll').hidden = document.getElementById('genres').hidden = !parfums;
+  document.querySelectorAll('#souscoll button').forEach(b => b.setAttribute('aria-pressed', b.dataset.coll === etat.coll));
+  document.querySelectorAll('#genres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.genre === etat.genre));
+  document.querySelectorAll('#filtres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === etat.cat));
+  document.getElementById('tri').value = etat.tri;
+  document.getElementById('resultat').textContent = n + (n > 1 ? ' articles' : ' article');
+}
+function adresse() {
+  const q = new URLSearchParams();
+  if (etat.cat !== 'tous') q.set('cat', etat.cat);
+  ['genre', 'coll', 'tri'].forEach(k => etat[k] && q.set(k, etat[k]));
+  if (affiches > LOT) q.set('n', affiches);
+  const t = q.toString();
+  try { history.replaceState(null, '', (t ? '?' + t : location.pathname) + location.hash); } catch (e) {}
+}
+function lireAdresse() {
+  const q = new URLSearchParams(location.search), dans = (v, l) => l.includes(v) ? v : '';
+  etat.cat = dans(q.get('cat'), Object.keys(LIBELLES)) || 'tous';
+  etat.genre = dans(q.get('genre'), ['femme', 'homme', 'mixte']);
+  etat.coll = dans(q.get('coll'), SOUS.map(s => s.id));
+  etat.tri = dans(q.get('tri'), ['marque', 'nom']);
+  affiches = Math.max(LOT, Math.min(parseInt(q.get('n'), 10) || LOT, VISIBLES.length));
+}
+document.getElementById('souscoll').innerHTML = SOUS.map(s => `
+  <button type="button" data-coll="${s.id}" aria-pressed="false"><img src="images/${s.photo}" alt="" width="480" height="480" decoding="async"><span>${s.nom} <small>${VISIBLES.filter(p => (p.coll || []).includes(s.id)).length}</small></span></button>`).join('');
+
+function afficher(anime) {
+  const choix = choisir();
+  outils(choix.length);
+  plus.hidden = choix.length <= affiches;
+  plus.textContent = `Voir plus (${choix.length - affiches})`;
+  grille.innerHTML = choix.slice(0, affiches).map((p, n) => `
+    <article class="produit${anime ? ' entre' : ''}" style="--i:${Math.min(n, 11)}">
+      <a class="produit-lien" href="produits/${slug(p)}.html">
         <div class="ph produit-photo">${p.photo ? `<img src="images/${esc(p.photo)}" alt="${esc([p.marque, p.nom].filter(ok).join(' '))} : ${esc((LIBELLES[p.cat] || 'Article').toLowerCase())} en vente chez Maison 2K, Hydra" loading="lazy" decoding="async">` : `<span>${LIBELLES[p.cat] || ''}</span>`}</div>
         ${ok(p.marque) && ok(p.nom) ? `<p class="produit-marque">${esc(p.marque)}</p>` : ''}
         <h3>${esc(ok(p.nom) ? p.nom : p.marque)}</h3>
+        ${p.desc ? `<p class="produit-desc">${esc(p.desc)}</p>` : ''}
         ${p.prix ? `<p class="produit-prix">${esc(p.prix)} DA</p>` : ''}
       </a>
       <button type="button" class="produit-ajout" data-cle="${esc(cleProduit(p))}">Ajouter au panier</button>
-    </article>`).join('') || '<p class="vide">Aucun article dans cette catégorie pour le moment.</p>';
+    </article>`).join('') || '<p class="vide">Aucun article ne correspond à ces filtres.</p>';
   chargerPhotos(grille);
 }
 
@@ -518,15 +633,29 @@ function chargerPhotos(racine) {
 
 // Filtres
 // Changement de filtre : la grille s'efface (180 ms), puis les cartes reviennent en cascade
-let filtreActuel = 'tous', filtreT = null;
+let filtreT = null;
+function changerEtat(nouveau) {
+  const avant = JSON.stringify(etat);
+  Object.assign(etat, nouveau);
+  if (JSON.stringify(etat) === avant) return;
+  affiches = LOT; adresse();
+  clearTimeout(filtreT);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) afficher();
+  else { grille.classList.add('sort'); filtreT = setTimeout(() => { afficher(true); grille.classList.remove('sort'); }, 180); }
+}
+document.getElementById('genres').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (b) changerEtat({ genre: b.dataset.genre });
+});
+// un second clic sur la vignette active enlève la sous-collection
+document.getElementById('souscoll').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const coll = etat.coll === b.dataset.coll ? '' : b.dataset.coll;
+  changerEtat({ coll, cat: coll ? 'parfums' : etat.cat });
+});
+document.getElementById('tri').addEventListener('change', e => changerEtat({ tri: e.target.value }));
 function filtrer(cat) {
   document.querySelectorAll('#filtres button').forEach(x => x.setAttribute('aria-pressed', x.dataset.cat === cat));
-  if (cat !== filtreActuel) {
-    filtreActuel = cat;
-    clearTimeout(filtreT);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) afficher(cat);
-    else { grille.classList.add('sort'); filtreT = setTimeout(() => { afficher(cat, true); grille.classList.remove('sort'); }, 180); }
-  }
+  changerEtat({ cat, genre: '', coll: '' });
   // dans la rangée défilante (mobile), ramène le filtre actif dans la zone visible, sans bouger la page
   const actif = document.querySelector('#filtres [aria-pressed="true"]');
   const rangee = document.getElementById('filtres');
@@ -535,6 +664,15 @@ function filtrer(cat) {
 document.querySelectorAll('#filtres button').forEach(b => {
   b.insertAdjacentHTML('beforeend', ` <small>${compte(b.dataset.cat)}</small>`);
   b.addEventListener('click', () => filtrer(b.dataset.cat));
+});
+
+plus.addEventListener('click', () => {
+  const premier = affiches;
+  affiches += LOT;
+  adresse();
+  afficher();
+  // le clavier reprend au premier article ajouté
+  grille.children[premier]?.querySelector('a').focus({ preventScroll: true });
 });
 
 // Tuiles univers : filtrent le catalogue et y descendent
@@ -628,7 +766,9 @@ document.querySelectorAll('.tuile, .puce').forEach(t => t.addEventListener('clic
   auto();
 })();
 
-afficher('tous');
+lireAdresse();
+afficher();
+if (location.hash === '#panier') Panier.ouvrir();   // « Voir le panier » depuis une fiche
 document.querySelectorAll('.k2').forEach(k => k.innerHTML = '<span>' + 'K2'.repeat(200) + '</span>');
 // Bandeau des marques : la liste est doublée (copie masquée aux lecteurs d'écran) pour un défilement sans couture
 (function () {
@@ -671,7 +811,7 @@ chargerPhotos(document);
   // n vues de -90° à +90° ; hauteur, milieu, cx : boîte de l'objet dans l'image (fractions), mesurées sur la vue centrale
   const SEQS = {
     Parfums: { dossier: 'images/parfum-3d/', n: 121, centre: 60, pas: 1.5, hauteur: 0.78, milieu: 0.506, cx: 0.5 },
-    Montres: { dossier: 'images/montre-3d/', n: 121, centre: 60, pas: 1.5, hauteur: 0.784, milieu: 0.576, cx: 0.474 },
+    Montres: { dossier: 'images/montre-3d/', w: 1056, h: 1320, n: 91, centre: 45, pas: 2, hauteur: 0.695, milieu: 0.520, cx: 0.510 },
     Bijoux: { dossier: 'images/bijoux-3d/', n: 91, centre: 45, pas: 2, hauteur: 0.536, milieu: 0.510, cx: 0.510,
       // à l'arrivée : simulation physique précalculée (le présentoir pivote, les chaînes se balancent puis se posent)
       anim: { dossier: 'images/bijoux-anim/', n: 97, fps: 30 } },
@@ -680,7 +820,8 @@ chargerPhotos(document);
   const ctrl = v.querySelector('.vitrine-ctrl');
   const sequence = SEQ => {
     const img = document.createElement('canvas');
-    img.className = 'vitrine-seq'; img.width = 704; img.height = 880; img.setAttribute('aria-hidden', 'true');
+    const W = SEQ.w || 704, H = SEQ.h || 880;   // taille des vues (la montre est rendue en 1056 × 1320 pour la netteté)
+    img.className = 'vitrine-seq'; img.width = W; img.height = H; img.setAttribute('aria-hidden', 'true');
     v.insertBefore(img, ctrl);
     const cx2 = img.getContext('2d'), vues = [], pret = [];
     const charger = i => { const im = new Image(); im.src = SEQ.dossier + String(i).padStart(2, '0') + '.webp'; vues[i] = im;
@@ -708,13 +849,13 @@ chargerPhotos(document);
         const k = Math.min(A.n - 1, Math.floor(ta / 1000 * A.fps)), g = Math.max(0, (ta - aDuree) / FONDU);
         const s = proche(SEQ.centre), cle = 'a' + k + ':' + Math.round(g * 24);
         if (cle !== dernier) {
-          dernier = cle; cx2.clearRect(0, 0, 704, 880); cx2.globalAlpha = 1;
+          dernier = cle; cx2.clearRect(0, 0, W, H); cx2.globalAlpha = 1;
           if (g > 0 && s >= 0) {   // fondu exact vers la vue centrale de la séquence tournante
             cx2.globalCompositeOperation = 'lighter';
-            cx2.globalAlpha = 1 - g; cx2.drawImage(av[k], 0, 0);
-            cx2.globalAlpha = g; cx2.drawImage(vues[s], 0, 0);
+            cx2.globalAlpha = 1 - g; cx2.drawImage(av[k], 0, 0, W, H);
+            cx2.globalAlpha = g; cx2.drawImage(vues[s], 0, 0, W, H);
             cx2.globalCompositeOperation = 'source-over';
-          } else cx2.drawImage(av[k], 0, 0);
+          } else cx2.drawImage(av[k], 0, 0, W, H);
         }
         return true;
       }
@@ -724,13 +865,13 @@ chargerPhotos(document);
       if (a < 0) return false;
       const cle = a + ':' + b + ':' + f;
       if (cle !== dernier) {
-        dernier = cle; cx2.clearRect(0, 0, 704, 880);
+        dernier = cle; cx2.clearRect(0, 0, W, H);
         if (f > 0 && b !== a) {   // mélange exact : A × (1 − f) + B × f
           cx2.globalCompositeOperation = 'lighter';
-          cx2.globalAlpha = 1 - f; cx2.drawImage(vues[a], 0, 0);
-          cx2.globalAlpha = f; cx2.drawImage(vues[b], 0, 0);
+          cx2.globalAlpha = 1 - f; cx2.drawImage(vues[a], 0, 0, W, H);
+          cx2.globalAlpha = f; cx2.drawImage(vues[b], 0, 0, W, H);
           cx2.globalCompositeOperation = 'source-over';
-        } else { cx2.globalAlpha = 1; cx2.drawImage(vues[a], 0, 0); }
+        } else { cx2.globalAlpha = 1; cx2.drawImage(vues[a], 0, 0, W, H); }
       }
       return true;
     } };
