@@ -6,7 +6,7 @@ from urllib.parse import quote
 
 SITE = Path(__file__).resolve().parent.parent
 WA = 'https://wa.me/213559809072?text='
-BASE = 'https://zinoski.github.io/2kboutique-/'   # adresse publique du site, à changer avec le nom de domaine (aussi dans index.html)
+BASE = 'https://zinoski.github.io/2kboutique-/'   # adresse publique du site, à changer avec le nom de domaine (aussi dans index.html, guides/, marques/ et univers/)
 CAT = {'parfums': ('Parfum', 'parfums', 'Parfums'), 'montres': ('Montre', 'montres', 'Montres'), 'lunettes': ('Lunettes', 'lunettes', 'Lunettes'),
        'bijoux': ('Bijou', 'bijoux', 'Bijoux'), 'sacs': ('Sac', 'sacs-et-bagagerie', 'Sacs et bagagerie')}
 COLL = {'floraux': 'Floraux', 'frais': 'Frais et fruités', 'boises': 'Boisés et oud', 'ambres': 'Ambrés et vanillés', 'coffrets': 'Coffrets'}
@@ -57,6 +57,8 @@ def fiche(p, tous, notes, tete, pied):
     h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m[1] + e(meta), h)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + e(n) + ' | Maison 2K', h)
     h = re.sub(r'\s*<!-- \[À COMPLÉTER\].*?-->', '', h, flags=re.S)
+    h, k = re.subn(r'(<link rel="canonical" href=")[^"]*', lambda m: f'{m[1]}{BASE}produits/{slug(p)}.html', h)
+    assert k == 1, 'adresse canonique absente du modèle univers/parfums.html'   # sinon la fiche garderait celle de Parfums
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', h, flags=re.S)
     h = h.replace('  <meta property="og:title"', f'  <meta property="og:url" content="{BASE}produits/{slug(p)}.html">\n  <meta property="og:image" content="{BASE}images/partage/{slug(p)}.jpg">\n  <meta property="og:image:width" content="600">\n  <meta property="og:image:height" content="600">\n  <meta property="og:title"', 1)
     if not complet: h = h.replace('content="index,follow', 'content="noindex,follow')
