@@ -7,12 +7,18 @@
   <title>Maison 2K — Parfums, montres, lunettes et accessoires à Hydra, Alger</title>
   <meta name="description" content="Maison 2K à Hydra, Alger : parfums, montres, lunettes, bijoux, sacs et accessoires de grandes marques. Disponibilité et prix sur WhatsApp au 0559 809 072.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <!-- À ajouter une fois l'adresse du site connue : <link rel="canonical" href="https://VOTRE-DOMAINE/"> et, dans les balises Open Graph, og:url et og:image (adresse complète d'une image 1200×630). -->
+  <!-- À ajouter une fois l'adresse du site connue : <link rel="canonical" href="https://VOTRE-DOMAINE/"> -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_DZ">
   <meta property="og:site_name" content="Maison 2K">
   <meta property="og:title" content="Maison 2K · Parfums, montres, lunettes et accessoires à Hydra, Alger">
   <meta property="og:description" content="Parfums, montres, lunettes, bijoux, sacs et accessoires de grandes marques. 47 Bd Mohamed Saïd Hamdine, Hydra. Disponibilité et prix sur WhatsApp.">
+  <!-- Image d'aperçu du lien (WhatsApp, Facebook) : adresse complète obligatoire, à changer avec le nom de domaine -->
+  <meta property="og:url" content="https://zinoski.github.io/2kboutique-/">
+  <meta property="og:image" content="https://zinoski.github.io/2kboutique-/images/partage/accueil.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- Données Google de la boutique. [À COMPLÉTER] une fois le domaine connu : "url", "image" et "logo" (adresses complètes), "geo" (latitude/longitude de la fiche Google), "priceRange". -->
   <script type="application/ld+json">
   {
@@ -66,22 +72,15 @@
   </script>
   <meta name="geo.region" content="DZ-16">
   <meta name="geo.placename" content="Hydra, Alger">
-  <meta name="theme-color" content="#E6ECE4">
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href="images/logo-vertical-rouge.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Instrument Serif : uniquement pour la bande K2 du haut, comme dans la première version -->
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Bande K2, motif de la carte de visite -->
-  <div class="k2 k2-haut" aria-hidden="true"></div>
-
   <header class="header" id="entete">
     <a href="#" class="logo" aria-label="Maison 2K, accueil">
-      <img src="images/logo-horizontal-rouge.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
+      <img src="images/logo-horizontal-alabastre.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="#catalogue">Catalogue</a>
@@ -100,48 +99,44 @@
 
   <main>
 
-    <!-- 1. Premier écran : asymétrique, texte à gauche, devanture à droite -->
+    <!-- 1. Premier écran : la vitrine de nuit, puis le texte et les boutons -->
     <section class="hero">
+      <!-- Vitrine de nuit : une niche éclairée par univers. Fond : images/niche.webp (Higgsfield). Objets rendus sous Blender, sans marque. -->
+      <div class="niches" id="niches">
+        <a class="niche" href="#catalogue" data-filtre="parfums" style="--i:0">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:38%"></span><img class="niche-objet" data-suite="parfum-3d" src="images/parfum-3d/60.webp" alt="Parfums : flacon de parfum, visuel sans marque" width="704" height="880" style="--h:71%;--cx:0.501;--bas:0.897" fetchpriority="high" decoding="async"></span>
+          <span class="niche-nom">Parfums <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="niche" href="#catalogue" data-filtre="montres" style="--i:1">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:24%"></span><img class="niche-objet" data-suite="montre-3d" src="images/montre-3d/45.webp" alt="Montres : montre à bracelet en cuir, visuel sans marque" width="1056" height="1320" style="--h:71.3%;--cx:0.511;--bas:0.873" decoding="async"></span>
+          <span class="niche-nom">Montres <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="niche" href="#catalogue" data-filtre="lunettes" style="--i:2">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:50%"></span><img class="niche-objet" data-suite="lunettes-3d" src="images/lunettes-3d/60.webp" alt="Lunettes : lunettes de soleil, visuel sans marque" width="704" height="880" style="--h:86.0%;--cx:0.596;--bas:0.623" decoding="async"></span>
+          <span class="niche-nom">Lunettes <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="niche" href="#catalogue" data-filtre="bijoux" style="--i:3">
+          <span class="niche-vue"><span class="niche-ombre" style="--ombre:44%"></span><img class="niche-objet" data-suite="bijoux-3d" src="images/bijoux-3d/45.webp" alt="Bijoux : colliers et bague sur un présentoir, visuel sans marque" width="704" height="880" style="--h:83.6%;--cx:0.511;--bas:0.78" decoding="async"></span>
+          <span class="niche-nom">Bijoux <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
       <div class="hero-texte">
-        <p class="statut" id="statut">Sam.–jeu. 10 h–22 h · ven. 17 h–23 h · Hydra, Alger</p>
-        <h1>Parfums, montres, lunettes et accessoires de grandes marques, à&nbsp;Hydra.</h1>
-        <p class="hero-sous">Demandez la disponibilité et le prix d'un article sur WhatsApp, ou passez directement à la boutique.</p>
-        <div class="hero-actions">
+        <div>
+          <p class="statut" id="statut">Sam.–jeu. 10 h–22 h · ven. 17 h–23 h · Hydra, Alger</p>
+          <h1>Parfums, montres, lunettes et accessoires de grandes marques, à&nbsp;Hydra.</h1>
+        </div>
+        <div>
+          <p class="hero-sous">Demandez la disponibilité et le prix d'un article sur WhatsApp, ou passez directement à la boutique.</p>
+          <div class="hero-actions">
           <a class="btn js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>Écrire sur WhatsApp</a>
           <a class="lien-fleche" href="#catalogue">Voir le catalogue <span aria-hidden="true">→</span></a>
+        </div>
         </div>
         <!-- Chiffres relevés le 02/12/2026 : à mettre à jour de temps en temps -->
         <ul class="preuves">
           <li><a href="https://maps.app.goo.gl/a755jF4EfYr2WBb49" target="_blank" rel="noopener"><b>5,0<span class="etoiles" aria-hidden="true">★★★★★</span></b>24 avis Google</a></li>
           <li><a href="https://www.instagram.com/maison__2k/" target="_blank" rel="noopener"><b>3 000</b>abonnés Instagram</a></li>
         </ul>
-      </div>
-      <!-- Vitrine des univers : une couleur de la charte par univers, mot géant derrière un visuel d'ambiance, changement en volet.
-           Visuels générés (Canva), sans marque : images/vitrine-*.jpg -->
-      <div class="vitrine" id="vitrine" data-theme="rouge" aria-roledescription="carrousel" aria-label="Les univers de la boutique">
-        <div class="diapo actif" data-theme="rouge" data-nom="Parfums">
-          <span class="diapo-mot" aria-hidden="true">Parfums</span>
-          <figure class="diapo-photo"><img src="images/vitrine-parfum.jpg" alt="Visuel d'ambiance : flacon de parfum sur un bloc de travertin" width="1100" height="1375" fetchpriority="high" decoding="async"></figure>
-        </div>
-        <div class="diapo" data-theme="clair" data-nom="Montres">
-          <span class="diapo-mot" aria-hidden="true">Montres</span>
-          <figure class="diapo-photo"><img src="images/vitrine-montre.jpg" alt="Visuel d'ambiance : montre à cadran noir sur une pierre sombre" width="1100" height="1375" decoding="async"></figure>
-        </div>
-        <div class="diapo" data-theme="noir" data-nom="Bijoux">
-          <span class="diapo-mot" aria-hidden="true">Bijoux</span>
-          <figure class="diapo-photo"><img src="images/vitrine-bijoux.jpg" alt="Visuel d'ambiance : bracelets, bague et boucles d'oreilles en or sur travertin" width="1100" height="1375" decoding="async"></figure>
-        </div>
-        <div class="diapo" data-theme="clair" data-nom="Lunettes">
-          <span class="diapo-mot" aria-hidden="true">Lunettes</span>
-          <figure class="diapo-photo"><img src="images/vitrine-lunettes.jpg" alt="Visuel d'ambiance : lunettes de soleil sur un bloc de travertin" width="1100" height="1375" decoding="async"></figure>
-        </div>
-        <div class="vitrine-ctrl">
-          <p class="vitrine-compte"><b id="vitrine-num">01</b><span class="vitrine-total"> / 04</span><span id="vitrine-nom">Parfums</span></p>
-          <div class="vitrine-fleches">
-            <button type="button" class="vitrine-btn" data-sens="-1" aria-label="Univers précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="vitrine-btn" data-sens="1" aria-label="Univers suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -489,6 +484,7 @@ function outils(n) {
   document.querySelectorAll('#souscoll button').forEach(b => b.setAttribute('aria-pressed', b.dataset.coll === etat.coll));
   document.querySelectorAll('#genres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.genre === etat.genre));
   document.querySelectorAll('#filtres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === etat.cat));
+  document.querySelector('.outils').hidden = !compte(etat.cat);
   document.getElementById('tri').value = etat.tri;
   document.getElementById('resultat').textContent = n + (n > 1 ? ' articles' : ' article');
 }
@@ -511,6 +507,14 @@ function lireAdresse() {
 document.getElementById('souscoll').innerHTML = SOUS.map(s => `
   <button type="button" data-coll="${s.id}" aria-pressed="false"><img src="images/${s.photo}" alt="" width="480" height="480" decoding="async"><span>${s.nom} <small>${VISIBLES.filter(p => (p.coll || []).includes(s.id)).length}</small></span></button>`).join('');
 
+// Catégorie vendue en boutique mais pas encore en photo sur le site
+function surDemande() {
+  const [quoi, un] = { montres: ['Nos montres', 'une montre'], lunettes: ['Nos lunettes', 'des lunettes'], bijoux: ['Nos bijoux', 'un bijou'], sacs: ['Nos sacs', 'un sac'], parfums: ['Nos parfums', 'un parfum'] }[etat.cat];
+  return `<div class="sur-demande"><h3>${quoi} ne sont pas encore en photo ici.</h3>
+    <p>Envoyez-nous le modèle ou la photo qui vous intéresse : nous vous répondons avec la disponibilité et le prix.</p>
+    <a class="btn" target="_blank" rel="noopener" href="${wa(`Bonjour Maison 2K, je cherche ${un} : `)}">Demander ${un}</a></div>`;
+}
+
 function afficher(anime) {
   const choix = choisir();
   outils(choix.length);
@@ -526,7 +530,7 @@ function afficher(anime) {
         ${p.prix ? `<p class="produit-prix">${esc(p.prix)} DA</p>` : ''}
       </a>
       <button type="button" class="produit-ajout" data-cle="${esc(cleProduit(p))}">Ajouter au panier</button>
-    </article>`).join('') || '<p class="vide">Aucun article ne correspond à ces filtres.</p>';
+    </article>`).join('') || (compte(etat.cat) ? '<p class="vide">Aucun article ne correspond à ces filtres.</p>' : surDemande());
   chargerPhotos(grille);
 }
 
@@ -668,7 +672,7 @@ function filtrer(cat) {
   if (actif && rangee.scrollWidth > rangee.clientWidth) rangee.scrollTo({ left: actif.offsetLeft - 20, behavior: 'smooth' });
 }
 document.querySelectorAll('#filtres button').forEach(b => {
-  b.insertAdjacentHTML('beforeend', ` <small>${compte(b.dataset.cat)}</small>`);
+  b.insertAdjacentHTML('beforeend', ` <small>${compte(b.dataset.cat) || 'sur demande'}</small>`);
   b.addEventListener('click', () => filtrer(b.dataset.cat));
 });
 
@@ -686,7 +690,8 @@ document.querySelectorAll('[data-compte]').forEach(s => {
   const n = compte(s.dataset.compte);
   s.textContent = n + (n > 1 ? ' articles' : ' article');
 });
-document.querySelectorAll('.tuile, .puce').forEach(t => t.addEventListener('click', () => {
+document.querySelectorAll('.tuile, .puce, .niche').forEach(t => t.addEventListener('click', e => {
+  e.preventDefault();
   filtrer(t.dataset.filtre);
   document.getElementById('catalogue').scrollIntoView();
 }));
@@ -727,51 +732,6 @@ document.querySelectorAll('.tuile, .puce').forEach(t => t.addEventListener('clic
   }
 })();
 
-// Accueil : vitrine des univers. Volet toutes les 4,5 s, flèches, glisser au doigt.
-// Pause au survol et onglet caché ; aucun défilement automatique si l'appareil demande moins d'animations.
-(function () {
-  const v = document.getElementById('vitrine');
-  if (!v) return;
-  const diapos = [...v.querySelectorAll('.diapo')];
-  const num = document.getElementById('vitrine-num'), nom = document.getElementById('vitrine-nom');
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const deux = n => String(n).padStart(2, '0');
-  v.querySelector('.vitrine-total').textContent = ' / ' + deux(diapos.length);
-  let i = 0, occupe = false, t = null, attente = null;
-  const aller = (j, sens) => {
-    j = (j + diapos.length) % diapos.length;
-    if (occupe) { attente = [j, sens]; return; }   // défilement rapide : on rejoue la dernière demande après le volet
-    if (j === i) return;
-    const a = diapos[i], b = diapos[j];
-    v.dataset.theme = b.dataset.theme; num.textContent = deux(j + 1); nom.textContent = b.dataset.nom;
-    v.dispatchEvent(new CustomEvent('vitrine', { detail: { j, sens } }));
-    if (calme) { a.classList.remove('actif'); b.classList.add('actif'); i = j; return; }
-    occupe = true;
-    a.classList.toggle('arriere', sens < 0); b.classList.toggle('arriere', sens < 0);
-    a.classList.add('part'); b.classList.add('entre');
-    setTimeout(() => {
-      a.classList.remove('actif', 'part', 'arriere'); b.classList.remove('entre', 'arriere'); b.classList.add('actif');
-      i = j; occupe = false;
-      if (attente) { const [aj, as] = attente; attente = null; aller(aj, as); }
-    }, 520);
-  };
-  // quand la vitrine est pilotée par le défilement (data-defile), plus de défilement automatique
-  const auto = () => { clearInterval(t); t = calme || diapos.length < 2 || v.dataset.defile ? null : setInterval(() => aller(i + 1, 1), 4500); };
-  v.addEventListener('vitrine-aller', e => { aller(e.detail.j, e.detail.j >= i ? 1 : -1); auto(); });
-  v.querySelectorAll('.vitrine-btn').forEach(btn => btn.addEventListener('click', () => { const s = +btn.dataset.sens; aller(i + s, s); auto(); }));
-  let x0 = null;
-  v.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
-  v.addEventListener('pointerup', e => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { const s = dx < 0 ? 1 : -1; aller(i + s, s); auto(); }
-  });
-  v.addEventListener('mouseenter', () => clearInterval(t));
-  v.addEventListener('mouseleave', auto);
-  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(t) : auto());
-  auto();
-})();
-
 lireAdresse();
 afficher();
 if (location.hash === '#panier') Panier.ouvrir();   // « Voir le panier » depuis une fiche
@@ -806,160 +766,66 @@ document.getElementById('annee').textContent = new Date().getFullYear();
 chargerPhotos(document);
 </script>
 <script>
-// Vitrine : parfum, montre, bijoux et lunettes rendus sous Blender (Cycles), aucune marque.
-// Chaque objet est une suite de vues (rotation autour de la verticale) dessinée sur un canvas 2D,
-// avec un fondu entre deux vues voisines : rotation continue, aucune dépendance externe, fonctionne aussi en local.
-// Tant qu'aucune vue n'est chargée (ou sans JavaScript), les visuels images de chaque diapo restent affichés.
+// Vitrine de nuit : les quatre objets se tournent vers la souris (ordinateur) ou au fil du défilement (téléphone).
+// Chaque objet est une suite de vues Blender ; la vue centrale est une image normale, visible même sans JavaScript.
+// Les autres vues ne se chargent qu'après la page, jamais avec « moins d'animations » ou l'économiseur de données.
 (() => {
-  const v = document.getElementById('vitrine'); if (!v) return;
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DEG = 180 / Math.PI;
-  // n vues de -90° à +90° ; hauteur, milieu, cx : boîte de l'objet dans l'image (fractions), mesurées sur la vue centrale
-  const SEQS = {
-    Parfums: { dossier: 'images/parfum-3d/', n: 121, centre: 60, pas: 1.5, hauteur: 0.78, milieu: 0.506, cx: 0.5 },
-    Montres: { dossier: 'images/montre-3d/', w: 1056, h: 1320, n: 91, centre: 45, pas: 2, hauteur: 0.695, milieu: 0.520, cx: 0.510 },
-    Bijoux: { dossier: 'images/bijoux-3d/', n: 91, centre: 45, pas: 2, hauteur: 0.536, milieu: 0.510, cx: 0.510,
-      // à l'arrivée : simulation physique précalculée (le présentoir pivote, les chaînes se balancent puis se posent)
-      anim: { dossier: 'images/bijoux-anim/', n: 97, fps: 30 } },
-    Lunettes: { dossier: 'images/lunettes-3d/', n: 121, centre: 60, pas: 1.5, hauteur: 0.41, milieu: 0.497, cx: 0.596 },
-  };
-  const ctrl = v.querySelector('.vitrine-ctrl');
-  const sequence = SEQ => {
-    const img = document.createElement('canvas');
-    const W = SEQ.w || 704, H = SEQ.h || 880;   // taille des vues (la montre est rendue en 1056 × 1320 pour la netteté)
-    img.className = 'vitrine-seq'; img.width = W; img.height = H; img.setAttribute('aria-hidden', 'true');
-    v.insertBefore(img, ctrl);
-    const cx2 = img.getContext('2d'), vues = [], pret = [];
-    const charger = i => { const im = new Image(); im.src = SEQ.dossier + String(i).padStart(2, '0') + '.webp'; vues[i] = im;
-      (im.decode ? im.decode() : new Promise(r => im.onload = r)).then(() => { pret[i] = true; }, () => {}); };
-    charger(SEQ.centre);
-    for (let d = 1; d <= SEQ.centre; d++) { charger(SEQ.centre - d); charger(SEQ.centre + d); }
-    const proche = i => { for (let d = 0; d < SEQ.n; d++) for (const j of [i - d, i + d]) if (pret[j]) return j; return -1; };
-    let dernier = '';
-    // Animation d'arrivée (facultative) : chargée après la page, jouée seulement si toutes ses images sont prêtes.
-    const A = SEQ.anim, av = [];
-    let aPretes = 0, aDebut = -1;
-    const FONDU = 450, RELAIS = 800;   // ms : fondu vers la séquence tournante, puis reprise du mouvement libre
-    const aDuree = A ? A.n / A.fps * 1000 : 0;
-    if (A && !calme) addEventListener('load', () => {
-      for (let i = 0; i < A.n; i++) { const im = new Image(); im.src = A.dossier + String(i).padStart(2, '0') + '.webp'; av[i] = im;
-        (im.decode ? im.decode() : new Promise(r => im.onload = r)).then(() => { aPretes++; }, () => {}); }
-    });
-    return { img, SEQ,
-    jouer(now) { if (A && aPretes === A.n) aDebut = now; },
-    // 0 pendant l'animation (l'objet ne suit ni la souris ni la rotation libre), puis remonte doucement jusqu'à 1
-    libre(now) { if (aDebut < 0) return 1; const x = (now - aDebut - aDuree) / RELAIS; return x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x); },
-    montrer(angle, now) {
-      const ta = aDebut < 0 ? -1 : now - aDebut;
-      if (ta >= 0 && ta < aDuree + FONDU) {
-        const k = Math.min(A.n - 1, Math.floor(ta / 1000 * A.fps)), g = Math.max(0, (ta - aDuree) / FONDU);
-        const s = proche(SEQ.centre), cle = 'a' + k + ':' + Math.round(g * 24);
-        if (cle !== dernier) {
-          dernier = cle; cx2.clearRect(0, 0, W, H); cx2.globalAlpha = 1;
-          if (g > 0 && s >= 0) {   // fondu exact vers la vue centrale de la séquence tournante
-            cx2.globalCompositeOperation = 'lighter';
-            cx2.globalAlpha = 1 - g; cx2.drawImage(av[k], 0, 0, W, H);
-            cx2.globalAlpha = g; cx2.drawImage(vues[s], 0, 0, W, H);
-            cx2.globalCompositeOperation = 'source-over';
-          } else cx2.drawImage(av[k], 0, 0, W, H);
+  const zone = document.getElementById('niches');
+  if (!zone || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  const petit = matchMedia('(max-width: 860px)').matches;
+  const SUITES = { 'parfum-3d': [60, 1.5], 'montre-3d': [45, 2], 'lunettes-3d': [60, 1.5], 'bijoux-3d': [45, 2] };   // vue centrale, degrés par vue
+  const MAX = petit ? 24 : 36, PAS = petit ? 6 : 3;   // amplitude, et écart entre deux vues chargées, en degrés
+  const objets = [...zone.querySelectorAll('.niche-objet')].map(img => {
+    const [centre, deg] = SUITES[img.dataset.suite], saut = Math.round(PAS / deg), n = Math.round(MAX / PAS);
+    const c = document.createElement('canvas'); c.width = img.width = img.getAttribute('width'); c.height = img.getAttribute('height');
+    c.className = 'niche-objet'; c.style.cssText = img.style.cssText; c.setAttribute('aria-hidden', 'true');
+    return { img, c, x: c.getContext('2d'), n, centre, saut, vues: [], pret: 0, dernier: '',
+      charger() {
+        for (let k = -n; k <= n; k++) {
+          const src = 'images/' + img.dataset.suite + '/' + String(centre + k * saut).padStart(2, '0') + '.webp';
+          const essai = reste => {   // réseau faible : une vue perdue est redemandée, sinon l'objet resterait fixe
+            const im = new Image(); im.src = src;
+            im.decode().then(() => { this.vues[k + n] = im; if (++this.pret === 2 * n + 1) { this.dessiner(0); img.after(c); img.style.visibility = 'hidden'; reveiller(); } },
+              () => { if (reste) setTimeout(() => essai(reste - 1), 1500); });
+          };
+          essai(3);
         }
-        return true;
-      }
-      const t = Math.max(0, Math.min(SEQ.n - 1, SEQ.centre + angle * DEG / SEQ.pas));
-      let a = Math.floor(t), b = Math.min(SEQ.n - 1, a + 1), f = Math.round((t - a) * 24) / 24;
-      if (!pret[a] || !pret[b]) { a = b = proche(Math.round(t)); f = 0; }
-      if (a < 0) return false;
-      const cle = a + ':' + b + ':' + f;
-      if (cle !== dernier) {
-        dernier = cle; cx2.clearRect(0, 0, W, H);
-        if (f > 0 && b !== a) {   // mélange exact : A × (1 − f) + B × f
-          cx2.globalCompositeOperation = 'lighter';
-          cx2.globalAlpha = 1 - f; cx2.drawImage(vues[a], 0, 0, W, H);
-          cx2.globalAlpha = f; cx2.drawImage(vues[b], 0, 0, W, H);
-          cx2.globalCompositeOperation = 'source-over';
-        } else { cx2.globalAlpha = 1; cx2.drawImage(vues[a], 0, 0, W, H); }
-      }
-      return true;
-    } };
-  };
-  const objets = [...v.querySelectorAll('.diapo')].map(d => SEQS[d.dataset.nom] ? sequence(SEQS[d.dataset.nom]) : null);
-  if (!objets.some(Boolean)) return;
-
-  let actif = 0, sortant = -1, t0 = 0, sens = 1, taille = 1, decal = 0, largeur = 1, hauteur = 1;
-  const DUREE = calme ? 0 : 650;
-  v.addEventListener('vitrine', e => { sortant = actif; actif = e.detail.j; sens = e.detail.sens || 1; t0 = performance.now();
-    if (objets[actif]) objets[actif].jouer(t0); });
-  const souris = { x: 0, cx: 0 };
-  v.addEventListener('pointermove', e => { const b = v.getBoundingClientRect(); souris.x = (e.clientX - b.left) / b.width * 2 - 1; });
-  v.addEventListener('pointerleave', () => { souris.x = 0; });
-  const dimensionner = () => {
-    const w = v.clientWidth, h = v.clientHeight; if (!w || !h) return;
-    largeur = w; hauteur = h;
-    const cqw = w / 100;
-    taille = (h < w * 1.1 ? 48 : 52) * cqw;     // hauteur de référence de l'objet, en px
-    decal = -(w < 600 ? 7 : 6) * cqw;           // l'objet est un peu sous le centre
-  };
-  new ResizeObserver(dimensionner).observe(v); dimensionner();
-
-  const sortie = x => 1 - Math.pow(1 - x, 3);
-  // Défilement (GSAP ScrollTrigger) : quand on quitte le premier écran, l'objet tourne et remonte légèrement.
-  // scrub lisse le mouvement ; sans GSAP (hors ligne) ou en « moins d'animations », rien ne change.
-  // Ordinateur : le premier écran reste épinglé ; en descendant, la vitrine présente les quatre univers un par un,
-  // chacun tourne de -45° à +45° pendant son quart du parcours. Mobile : l'objet tourne et remonte en quittant l'écran.
-  const defile = { p: 0 }, rot = { cible: 0, cur: 0 };
-  addEventListener('DOMContentLoaded', () => {
-    if (calme || !window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 861px)', () => {
-      const n = objets.length;
-      let courant = 0;
-      v.dataset.defile = '1'; v.dispatchEvent(new CustomEvent('vitrine-aller', { detail: { j: 0 } }));
-      const st = ScrollTrigger.create({
-        trigger: '.hero', start: 'bottom bottom', end: () => '+=' + innerHeight * 0.5 * n,
-        pin: true, anticipatePin: 1,
-        onUpdate: self => {
-          const t = Math.min(n - 1e-4, self.progress * n), j = Math.floor(t);
-          rot.cible = (t - j - 0.5) * 1.6;
-          if (j !== courant) { courant = j; rot.cur = rot.cible; v.dispatchEvent(new CustomEvent('vitrine-aller', { detail: { j } })); }
-        },
-      });
-      return () => { st.kill(); delete v.dataset.defile; rot.cible = 0; };
-    });
-    mm.add('(max-width: 860px)', () => {
-      gsap.to(defile, { p: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 } });
-    });
-    addEventListener('load', () => ScrollTrigger.refresh());
+      },
+      dessiner(a) {   // a de -1 à 1 ; fondu exact entre les deux vues voisines
+        const t = (a + 1) * n, i = Math.min(2 * n - 1, Math.floor(t)), f = Math.round((t - i) * 24) / 24, cle = i + ':' + f;
+        if (cle === this.dernier) return; this.dernier = cle;
+        const { x } = this; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, c.width, c.height);
+        x.globalCompositeOperation = 'lighter';
+        x.globalAlpha = 1 - f; x.drawImage(this.vues[i], 0, 0, c.width, c.height);
+        x.globalAlpha = f; x.drawImage(this.vues[i + 1], 0, 0, c.width, c.height); x.globalAlpha = 1;
+      } };
   });
-  let visible = true, premier = true;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(v);
-  const boucle = now => {
-    requestAnimationFrame(boucle);
-    if (!visible || document.hidden) return;
-    const p = DUREE ? Math.min(1, (now - t0) / DUREE) : 1, e = sortie(p), s = now / 1000, idle = calme ? 0 : 1;
-    souris.cx += (souris.x - souris.cx) * 0.06;
-    rot.cur += (rot.cible - rot.cur) * 0.12;
+  const cible = [0, 0, 0, 0], cur = [0, 0, 0, 0];
+  let tourne = false;
+  const boucle = () => {
+    let bouge = false;
     objets.forEach((o, k) => {
-      if (!o) return;
-      let echelle = 0, x = 0, spin = 0;
-      if (k === actif) { echelle = e; x = (1 - e) * sens * taille * 1.2; spin = (1 - e) * sens * 1.4; }
-      else if (k === sortant && p < 1) { echelle = 1 - e; x = -e * sens * taille; spin = -e * sens * 0.9; }
-      const li = o.libre(now);
-      const ok = echelle > 0.001 && o.montrer(spin + li * (idle * Math.sin(s * 0.45 + k) * 0.32 + souris.cx * 0.35 + defile.p * 1.35 + (k === actif ? rot.cur : 0)), now);
-      o.img.style.visibility = ok ? 'visible' : 'hidden';
-      if (!ok) return;
-      if (premier) { premier = false; v.classList.add('en-3d'); }
-      const hImg = taille * (0.55 + 0.45 * echelle) * (1 - defile.p * 0.12) / o.SEQ.hauteur;
-      const cx = largeur / 2 + x, cy = hauteur / 2 - decal - idle * Math.sin(s * 0.9 + k) * 0.02 * taille - defile.p * 0.18 * taille;
-      o.img.style.height = hImg + 'px';
-      o.img.style.transform = `translate(${cx - hImg * 0.8 * o.SEQ.cx}px, ${cy - hImg * o.SEQ.milieu}px)`;
+      const d = cible[k] - cur[k];
+      if (Math.abs(d) > .002) { cur[k] += d * .09; bouge = true; } else cur[k] = cible[k];
+      if (o.pret === 2 * o.n + 1) o.dessiner(cur[k]);
     });
+    tourne = bouge; if (bouge) requestAnimationFrame(boucle);   // au repos, plus aucun calcul
   };
-  requestAnimationFrame(boucle);
+  const reveiller = () => { if (!tourne) { tourne = true; requestAnimationFrame(boucle); } };
+  const borne = v => Math.max(-1, Math.min(1, v));
+  if (petit) addEventListener('scroll', () => {
+    const a = borne(scrollY / (zone.offsetHeight * .8)); cible.fill(a); reveiller();
+  }, { passive: true });
+  else {
+    zone.addEventListener('pointermove', e => {
+      objets.forEach((o, k) => { const b = zone.children[k].getBoundingClientRect(); cible[k] = borne((e.clientX - (b.left + b.width / 2)) / (b.width * 1.1)); });
+      reveiller();
+    });
+    zone.addEventListener('pointerleave', () => { cible.fill(0); reveiller(); });
+  }
+  const charger = () => objets.forEach(o => o.charger());
+  if (document.readyState === 'complete') charger(); else addEventListener('load', charger);
 })();
 </script>
-<!-- GSAP + ScrollTrigger (gratuits, version figée) : rotation de la vitrine liée au défilement -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 </body>
 </html>

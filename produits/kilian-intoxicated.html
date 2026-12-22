@@ -9,19 +9,23 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_DZ">
   <meta property="og:site_name" content="Maison 2K">
+  <meta property="og:url" content="https://zinoski.github.io/2kboutique-/produits/kilian-intoxicated.html">
+  <meta property="og:image" content="https://zinoski.github.io/2kboutique-/images/partage/kilian-intoxicated.jpg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
   <meta property="og:title" content="Kilian Intoxicated | Maison 2K">
   <meta property="og:description" content="Kilian Intoxicated chez Maison 2K, Hydra, Alger. Café moka et cardamome, cannelle et muscade, sur un fond de vanille.">
   <meta name="geo.region" content="DZ-16">
   <meta name="geo.placename" content="Hydra, Alger">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Kilian Intoxicated", "category": "Parfum", "description": "Café moka et cardamome, cannelle et muscade, sur un fond de vanille.", "image": "../images/parfums/kilian-intoxicated.webp", "brand": {"@type": "Brand", "name": "Kilian"}}</script>
-  <meta name="theme-color" content="#E6ECE4">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Kilian Intoxicated", "category": "Parfum", "description": "Café moka et cardamome, cannelle et muscade, sur un fond de vanille.", "image": "https://zinoski.github.io/2kboutique-/images/parfums/kilian-intoxicated.webp", "brand": {"@type": "Brand", "name": "Kilian"}}</script>
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href="../images/logo-vertical-rouge.png">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <header class="header" id="entete">
     <a href="../index.html" class="logo" aria-label="Maison 2K, accueil">
-      <img src="../images/logo-horizontal-rouge.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
+      <img src="../images/logo-horizontal-alabastre.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="../index.html#catalogue">Catalogue</a>
@@ -43,7 +47,7 @@
         <dl class="fiche-infos"><div><dt>Collection</dt><dd>Ambrés et vanillés</dd></div><div><dt>Notes</dt><dd>Café moka, cardamome, cannelle, noix de muscade, vanille, vétiver</dd></div></dl>
         <div class="fiche-actions">
           <button type="button" class="btn" id="ajout" data-cle="parfums|Kilian|Intoxicated">Ajouter au panier</button>
-          <a class="btn btn-trait" target="_blank" rel="noopener" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20cet%20article%20est-il%20disponible%20%3F%20Kilian%20Intoxicated">Demander sur WhatsApp</a>
+          <a class="btn btn-trait" target="_blank" rel="noopener" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20cet%20article%20est-il%20disponible%20%3F%20Kilian%20Intoxicated"><span class="long">Demander sur&nbsp;</span>WhatsApp</a>
         </div>
         <p class="fiche-retrait">Retrait à la boutique, 47 Bd Mohamed Saïd Hamdine, Hydra, Alger.</p>
         <p class="fiche-retrait">Visuel de mise en scène : le flacon et l'étiquette peuvent varier selon l'édition.</p>
@@ -78,7 +82,7 @@ document.querySelectorAll('.k2').forEach(k => k.textContent = 'K2'.repeat(200));
     const l = lire(), it = l.find(i => i.cle === b.dataset.cle);
     if (it) it.q++; else l.push({ cle: b.dataset.cle, q: 1 });
     try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
-    compter(); b.dataset.fait = 1; b.textContent = 'Ajouté : voir le panier';
+    compter(); b.dataset.fait = 1; b.textContent = 'Voir le panier';
   });
   addEventListener('pageshow', () => { compter(); delete b.dataset.fait; b.textContent = 'Ajouter au panier'; });
 })();

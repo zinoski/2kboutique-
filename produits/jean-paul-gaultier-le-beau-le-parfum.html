@@ -9,19 +9,23 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_DZ">
   <meta property="og:site_name" content="Maison 2K">
+  <meta property="og:url" content="https://zinoski.github.io/2kboutique-/produits/jean-paul-gaultier-le-beau-le-parfum.html">
+  <meta property="og:image" content="https://zinoski.github.io/2kboutique-/images/partage/jean-paul-gaultier-le-beau-le-parfum.jpg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
   <meta property="og:title" content="Jean Paul Gaultier Le Beau Le Parfum | Maison 2K">
   <meta property="og:description" content="Jean Paul Gaultier Le Beau Le Parfum chez Maison 2K, Hydra, Alger. Boisé ambré. Ananas et gingembre, noix de coco, puis fève tonka, santal et ambre.">
   <meta name="geo.region" content="DZ-16">
   <meta name="geo.placename" content="Hydra, Alger">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Jean Paul Gaultier Le Beau Le Parfum", "category": "Parfum", "description": "Boisé ambré. Ananas et gingembre, noix de coco, puis fève tonka, santal et ambre.", "image": "../images/parfums/jean-paul-gaultier-le-beau-le-parfum.webp", "brand": {"@type": "Brand", "name": "Jean Paul Gaultier"}}</script>
-  <meta name="theme-color" content="#E6ECE4">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Jean Paul Gaultier Le Beau Le Parfum", "category": "Parfum", "description": "Boisé ambré. Ananas et gingembre, noix de coco, puis fève tonka, santal et ambre.", "image": "https://zinoski.github.io/2kboutique-/images/parfums/jean-paul-gaultier-le-beau-le-parfum.webp", "brand": {"@type": "Brand", "name": "Jean Paul Gaultier"}}</script>
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href="../images/logo-vertical-rouge.png">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <header class="header" id="entete">
     <a href="../index.html" class="logo" aria-label="Maison 2K, accueil">
-      <img src="../images/logo-horizontal-rouge.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
+      <img src="../images/logo-horizontal-alabastre.png" alt="Maison 2K : parfums, montres, lunettes, bijoux" width="152" height="56">
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="../index.html#catalogue">Catalogue</a>
@@ -43,7 +47,7 @@
         <dl class="fiche-infos"><div><dt>Pour</dt><dd>Homme</dd></div><div><dt>Collection</dt><dd>Boisés et oud</dd></div><div><dt>Notes de tête</dt><dd>Ananas, iris, gingembre, cyprès</dd></div><div><dt>Notes de cœur</dt><dd>Noix de coco, notes boisées</dd></div><div><dt>Notes de fond</dt><dd>Fève tonka, bois de santal, ambre, ambre gris</dd></div></dl>
         <div class="fiche-actions">
           <button type="button" class="btn" id="ajout" data-cle="parfums|Jean Paul Gaultier|Le Beau Le Parfum">Ajouter au panier</button>
-          <a class="btn btn-trait" target="_blank" rel="noopener" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20cet%20article%20est-il%20disponible%20%3F%20Jean%20Paul%20Gaultier%20Le%20Beau%20Le%20Parfum">Demander sur WhatsApp</a>
+          <a class="btn btn-trait" target="_blank" rel="noopener" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20cet%20article%20est-il%20disponible%20%3F%20Jean%20Paul%20Gaultier%20Le%20Beau%20Le%20Parfum"><span class="long">Demander sur&nbsp;</span>WhatsApp</a>
         </div>
         <p class="fiche-retrait">Retrait à la boutique, 47 Bd Mohamed Saïd Hamdine, Hydra, Alger.</p>
         <p class="fiche-retrait">Visuel de mise en scène : le flacon et l'étiquette peuvent varier selon l'édition.</p>
@@ -78,7 +82,7 @@ document.querySelectorAll('.k2').forEach(k => k.textContent = 'K2'.repeat(200));
     const l = lire(), it = l.find(i => i.cle === b.dataset.cle);
     if (it) it.q++; else l.push({ cle: b.dataset.cle, q: 1 });
     try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
-    compter(); b.dataset.fait = 1; b.textContent = 'Ajouté : voir le panier';
+    compter(); b.dataset.fait = 1; b.textContent = 'Voir le panier';
   });
   addEventListener('pageshow', () => { compter(); delete b.dataset.fait; b.textContent = 'Ajouter au panier'; });
 })();

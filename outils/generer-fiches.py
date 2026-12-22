@@ -6,6 +6,7 @@ from urllib.parse import quote
 
 SITE = Path(__file__).resolve().parent.parent
 WA = 'https://wa.me/213559809072?text='
+BASE = 'https://zinoski.github.io/2kboutique-/'   # adresse publique du site, à changer avec le nom de domaine (aussi dans index.html)
 CAT = {'parfums': ('Parfum', 'parfums', 'Parfums'), 'montres': ('Montre', 'montres', 'Montres'), 'lunettes': ('Lunettes', 'lunettes', 'Lunettes'),
        'bijoux': ('Bijou', 'bijoux', 'Bijoux'), 'sacs': ('Sac', 'sacs-et-bagagerie', 'Sacs et bagagerie')}
 COLL = {'floraux': 'Floraux', 'frais': 'Frais et fruités', 'boises': 'Boisés et oud', 'ambres': 'Ambrés et vanillés', 'coffrets': 'Coffrets'}
@@ -50,13 +51,14 @@ def fiche(p, tous, notes, tete, pied):
         if v: v = ', '.join(v); lignes.append((t, v[0].upper() + v[1:]))
     infos = '<dl class="fiche-infos">' + ''.join(f'<div><dt>{a}</dt><dd>{e(b, quote=False)}</dd></div>' for a, b in lignes) + '</dl>' if lignes else ''
     meta = f'{n} chez Maison 2K, Hydra, Alger. {desc}'
-    ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': n, 'category': lib, 'description': desc, 'image': '../images/' + p['photo']}
+    ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': n, 'category': lib, 'description': desc, 'image': BASE + 'images/' + p['photo']}
     if ok(p['marque']): ld['brand'] = {'@type': 'Brand', 'name': p['marque']}
     h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(n)} | Maison 2K, Hydra</title>', tete, flags=re.S)
     h = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m[1] + e(meta), h)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + e(n) + ' | Maison 2K', h)
     h = re.sub(r'\s*<!-- \[À COMPLÉTER\].*?-->', '', h, flags=re.S)
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>', h, flags=re.S)
+    h = h.replace('  <meta property="og:title"', f'  <meta property="og:url" content="{BASE}produits/{slug(p)}.html">\n  <meta property="og:image" content="{BASE}images/partage/{slug(p)}.jpg">\n  <meta property="og:image:width" content="600">\n  <meta property="og:image:height" content="600">\n  <meta property="og:title"', 1)
     if not complet: h = h.replace('content="index,follow', 'content="noindex,follow')
     sac = ('<a class="panier-btn" href="../index.html#panier" aria-label="Voir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z"/>'
            '<path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg><span class="panier-nb" id="panier-nb" hidden>0</span></a>\n    ')
@@ -75,7 +77,7 @@ def fiche(p, tous, notes, tete, pied):
         {infos}
         <div class="fiche-actions">
           <button type="button" class="btn" id="ajout" data-cle="{e(cle)}">Ajouter au panier</button>
-          <a class="btn btn-trait" target="_blank" rel="noopener" href="{WA}{quote('Bonjour Maison 2K, cet article est-il disponible ? ' + n)}">Demander sur WhatsApp</a>
+          <a class="btn btn-trait" target="_blank" rel="noopener" href="{WA}{quote('Bonjour Maison 2K, cet article est-il disponible ? ' + n)}"><span class="long">Demander sur&nbsp;</span>WhatsApp</a>
         </div>
         <p class="fiche-retrait">Retrait à la boutique, 47 Bd Mohamed Saïd Hamdine, Hydra, Alger.</p>
         {mise}
@@ -94,13 +96,21 @@ def fiche(p, tous, notes, tete, pied):
     const l = lire(), it = l.find(i => i.cle === b.dataset.cle);
     if (it) it.q++; else l.push({ cle: b.dataset.cle, q: 1 });
     try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) {}
-    compter(); b.dataset.fait = 1; b.textContent = 'Ajouté : voir le panier';
+    compter(); b.dataset.fait = 1; b.textContent = 'Voir le panier';
   });
   addEventListener('pageshow', () => { compter(); delete b.dataset.fait; b.textContent = 'Ajouter au panier'; });
 })();
 </script>
 </body>'''
     return h + corps + pied.replace('</body>', js)
+
+def partage(p):
+    """Image d'aperçu du lien : JPEG carré, car WhatsApp affiche mal le WebP."""
+    from PIL import Image, ImageOps
+    src, dst = SITE / 'images' / p['photo'], SITE / 'images/partage' / f'{slug(p)}.jpg'
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime: return
+    dst.parent.mkdir(exist_ok=True)
+    ImageOps.fit(Image.open(src).convert('RGB'), (600, 600), Image.LANCZOS, centering=(.5, .6)).save(dst, quality=80, optimize=True)
 
 def main():
     tous = lire(); notes = json.loads((SITE / 'outils/notes-parfums.json').read_text(encoding='utf-8'))
@@ -110,6 +120,7 @@ def main():
     pu = SITE / 'univers/parfums.html'; u = pu.read_text(encoding='utf-8')
     i, j = u.index('<main'), u.index('</main>')
     dossier = SITE / 'produits'; dossier.mkdir(exist_ok=True)
+    for p in tous: partage(p)
     for p in tous: (dossier / f'{slug(p)}.html').write_text(fiche(p, tous, notes, u[:i], u[j:]), encoding='utf-8', newline='\n')
     for f in dossier.glob('*.html'):
         if f.stem not in slugs: print('Fiche sans article dans la liste, à supprimer si inutile :', f.name)
