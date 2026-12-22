@@ -537,5 +537,7 @@ html.panier-ouvert{overflow:hidden}
   .fiche-infos div{grid-template-columns:7.5em 1fr}
 }
 
+/* téléphone : niches plus basses, pour garder le bouton WhatsApp dans le premier écran */
+@media (max-width:600px){.niche-vue{height:clamp(100px,15svh,150px)}.niche-nom{height:40px}}
 /* le sélecteur * ne touche pas les pseudo-éléments : allumage coupé explicitement */
 @media (prefers-reduced-motion:reduce){.js .niche-vue::after{animation:none;transition:none}}
