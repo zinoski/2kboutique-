@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# À ajouter une fois le domaine connu :
-# Sitemap: https://VOTRE-DOMAINE/sitemap.xml
+Sitemap: https://maison-2k.com/sitemap.xml
