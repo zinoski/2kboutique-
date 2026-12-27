@@ -596,6 +596,8 @@ html.panier-ouvert{overflow:hidden}
 .fiche-retrait a{display:inline-block;margin-block:-12px;padding-block:12px;color:var(--texte);text-decoration:underline;text-decoration-color:var(--trait-fort);text-underline-offset:4px}
 .fiche-suite{margin-top:var(--section)}
 .fiche-suite h2{margin-bottom:32px}
+.univers-tete + .fiche-suite{margin-top:0}
+.fiche-suite:has(> .produits):not(:has(.produit:not([hidden]))){display:none} /* page d'une marque : tous les articles du rayon ont été retirés */
 @media (max-width:860px){
   .souscoll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(var(--marge) * -1);padding:5px var(--marge);max-width:calc(100% + 2 * var(--marge));margin-bottom:24px}
   .souscoll::-webkit-scrollbar{display:none}

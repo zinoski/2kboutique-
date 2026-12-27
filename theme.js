@@ -2,6 +2,7 @@
 // Version claire ou sombre : suit le réglage du téléphone, puis le choix du visiteur (gardé dans son navigateur).
 // Se charge dans l'en-tête de chaque page, avant l'affichage : la page s'ouvre tout de suite dans la bonne version.
 // Les couleurs sont dans style.css (partie « Version claire »).
+if (location.protocol === 'http:' && /(^|\.)maison-2k\.com$/.test(location.hostname)) location.replace('https' + location.href.slice(4));   // adresse tapée sans https : le partage et la copie d'un lien ne marchent qu'en https
 (() => {
   const CLE = 'maison2k-theme', racine = document.documentElement, clairDemande = matchMedia('(prefers-color-scheme: light)');
   const reglage = () => clairDemande.matches ? 'clair' : 'sombre';

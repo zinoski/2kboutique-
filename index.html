@@ -23,7 +23,11 @@
   {
     "@context": "https://schema.org",
     "@type": "Store",
+    "@id": "https://maison-2k.com/#boutique",
     "name": "Maison 2K",
+    "url": "https://maison-2k.com/",
+    "image": "https://maison-2k.com/images/partage/accueil.jpg",
+    "logo": "https://maison-2k.com/images/logo-horizontal-rouge.png",
     "description": "Parfums, montres, lunettes, bijoux, sacs et accessoires de grandes marques à Hydra, Alger.",
     "telephone": "+213559809072",
     "address": {
@@ -33,6 +37,7 @@
       "addressRegion": "Alger",
       "addressCountry": "DZ"
     },
+    "geo": { "@type": "GeoCoordinates", "latitude": 36.7441924, "longitude": 3.0418658 },
     "hasMap": "https://maps.app.goo.gl/a755jF4EfYr2WBb49",
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"], "opens": "10:00", "closes": "22:00" },
@@ -56,6 +61,9 @@
   }
   </script>
   <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebSite", "@id": "https://maison-2k.com/#site", "name": "Maison 2K", "url": "https://maison-2k.com/", "inLanguage": "fr", "publisher": { "@id": "https://maison-2k.com/#boutique" } }
+  </script>
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -76,7 +84,7 @@
   <link rel="apple-touch-icon" href="images/icone-180.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=b064aef">
+  <link rel="stylesheet" href="style.css?v=a20630d">
 </head>
 <body>
 
@@ -149,17 +157,17 @@
     <section class="marques" aria-labelledby="titre-marques">
       <h2 id="titre-marques">Choisissez votre marque</h2>
       <ul class="marques-phares">
-        <li><a href="?marque=Louis+Vuitton#catalogue" data-marque="Louis Vuitton"><span class="marque-photo"><img src="images/marques/louis-vuitton.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-louis-vuitton.webp" alt="Louis Vuitton" width="56" height="68"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Cartier#catalogue" data-marque="Cartier"><span class="marque-photo"><img src="images/marques/cartier.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-cartier.webp" alt="Cartier" width="72" height="60"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/louis-vuitton.html" data-marque="Louis Vuitton"><span class="marque-photo"><img src="images/marques/louis-vuitton.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-louis-vuitton.webp" alt="Louis Vuitton" width="56" height="68"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/cartier.html" data-marque="Cartier"><span class="marque-photo"><img src="images/marques/cartier.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-cartier.webp" alt="Cartier" width="72" height="60"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
         <li><a href="?marque=Rolex#catalogue" data-marque="Rolex"><span class="marque-photo"><img src="images/marques/rolex.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-rolex.webp" alt="Rolex" width="97" height="54"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Dior#catalogue" data-marque="Dior"><span class="marque-photo"><img src="images/marques/dior.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-dior.svg" alt="Dior" width="106" height="46"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Chanel#catalogue" data-marque="Chanel"><span class="marque-photo"><img src="images/marques/chanel.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-chanel.svg" alt="Chanel" width="108" height="18"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Gucci#catalogue" data-marque="Gucci"><span class="marque-photo"><img src="images/marques/gucci.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-gucci.webp" alt="Gucci" width="121" height="20"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Yves+Saint+Laurent#catalogue" data-marque="Yves Saint Laurent"><span class="marque-photo"><img src="images/marques/yves-saint-laurent.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-yves-saint-laurent.svg" alt="Yves Saint Laurent" width="33" height="68"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/dior.html" data-marque="Dior"><span class="marque-photo"><img src="images/marques/dior.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-dior.svg" alt="Dior" width="106" height="46"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/chanel.html" data-marque="Chanel"><span class="marque-photo"><img src="images/marques/chanel.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-chanel.svg" alt="Chanel" width="108" height="18"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/gucci.html" data-marque="Gucci"><span class="marque-photo"><img src="images/marques/gucci.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-gucci.webp" alt="Gucci" width="121" height="20"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/yves-saint-laurent.html" data-marque="Yves Saint Laurent"><span class="marque-photo"><img src="images/marques/yves-saint-laurent.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-yves-saint-laurent.svg" alt="Yves Saint Laurent" width="33" height="68"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
         <li><a href="?marque=Prada#catalogue" data-marque="Prada"><span class="marque-photo"><img src="images/marques/prada.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-prada.svg" alt="Prada" width="109" height="17"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Celine#catalogue" data-marque="Celine"><span class="marque-photo"><img src="images/marques/celine.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-celine.webp" alt="Celine" width="92" height="19"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Burberry#catalogue" data-marque="Burberry"><span class="marque-photo"><img src="images/marques/burberry.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-burberry.svg" alt="Burberry" width="105" height="17"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
-        <li><a href="?marque=Kilian#catalogue" data-marque="Kilian"><span class="marque-photo"><img src="images/marques/kilian.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-kilian.webp" alt="Kilian" width="102" height="48"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/celine.html" data-marque="Celine"><span class="marque-photo"><img src="images/marques/celine.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-celine.webp" alt="Celine" width="92" height="19"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/burberry.html" data-marque="Burberry"><span class="marque-photo"><img src="images/marques/burberry.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-burberry.svg" alt="Burberry" width="105" height="17"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
+        <li><a href="marques/kilian.html" data-marque="Kilian"><span class="marque-photo"><img src="images/marques/kilian.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-kilian.webp" alt="Kilian" width="102" height="48"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
         <li><a href="?marque=Tom+Ford#catalogue" data-marque="Tom Ford"><span class="marque-photo"><img src="images/marques/tom-ford.webp" alt="" width="440" height="440" loading="lazy" decoding="async"></span><span class="marque-logo"><img src="images/marque-tom-ford.svg" alt="Tom Ford" width="115" height="17"></span><span class="marque-voir"><span class="marque-nb">Voir</span></span></a></li>
       </ul>
       <a class="btn btn-trait marques-toutes" href="marques/index.html">Voir toutes nos marques</a>
@@ -170,8 +178,8 @@
       <figure class="apropos-photo"><img src="images/boutique-1400.webp" srcset="images/boutique-800.webp 800w, images/boutique-1000.webp 1000w, images/boutique-1400.webp 1400w" sizes="(max-width:600px) 75vw, (max-width:860px) 100vw, 50vw" alt="Devanture de Maison 2K au 47 boulevard Mohamed Saïd Hamdine, à Hydra" width="1400" height="1050" loading="lazy" decoding="async"></figure>
       <div class="apropos-texte">
       <h2>47, boulevard Mohamed Saïd Hamdine, à&nbsp;Hydra</h2>
-      <p>À la boutique Maison 2K, à Alger : parfums de grandes maisons et de niche, montres, lunettes, bijoux, sacs et maroquinerie. Les parfums existent aussi en décant, pour les porter quelques jours avant d'acheter le grand flacon.</p>
-      <p>Vous cherchez un modèle précis ? Envoyez sa photo sur WhatsApp au <a href="tel:+213559809072">0559 809 072</a> : nous vérifions la disponibilité et le prix.</p>
+      <p>À la boutique Maison 2K, à Alger : parfums de grandes maisons et de niche, montres, lunettes, bijoux, sacs et maroquinerie. Les parfums existent aussi en décant, pour les porter quelques jours avant d'acheter le grand flacon.</p>
+      <p>Vous cherchez un modèle précis ? Envoyez sa photo sur WhatsApp au <a href="tel:+213559809072">0559 809 072</a> : nous vérifions la disponibilité et le prix.</p>
       <a class="btn" href="https://maps.app.goo.gl/a755jF4EfYr2WBb49" target="_blank" rel="noopener">Itinéraire vers la boutique</a>
       <!-- Visite 3D : quand le modèle Matterport existe, ajouter ici un lien « Visiter la boutique en 3D » (voir la section VISITE 3D plus bas) -->
       </div>
@@ -211,10 +219,10 @@
       </div>
       <div class="produits" id="produits"></div>
       <button type="button" class="btn voir-plus" id="voir-plus" hidden>Voir plus</button>
-      <noscript><p>Catalogue : parfums Chanel, Dior, Creed, Kilian et Tom Ford ; montres Cartier, Rolex et Michael Kors ; lunettes Cartier, Celine et Prada ; sacs et maroquinerie Louis Vuitton, Dior, Yves Saint Laurent et Burberry ; bijoux. Prix et disponibilité sur WhatsApp au 0559 809 072.</p></noscript>
-      <p class="note">Prix et disponibilité sur <a class="js-wa" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20" target="_blank" rel="noopener">WhatsApp</a>. Un modèle qui n'est pas affiché ? Envoyez-nous sa photo. Visuels de mise en scène : l'article peut varier selon l'édition.</p>
+      <noscript><p>Catalogue : parfums Chanel, Dior, Creed, Kilian et Tom Ford ; montres Cartier, Rolex et Michael Kors ; lunettes Cartier, Celine et Prada ; sacs et maroquinerie Louis Vuitton, Dior, Yves Saint Laurent et Burberry ; bijoux. Prix et disponibilité sur WhatsApp au 0559 809 072.</p></noscript>
+      <p class="note">Prix et disponibilité sur <a class="js-wa" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20" target="_blank" rel="noopener">WhatsApp</a>. Un modèle qui n'est pas affiché ? Envoyez-nous sa photo. Visuels de mise en scène : l'article peut varier selon l'édition.</p>
       <nav class="parcourir" aria-label="Parcourir par univers">
-        <p><span>Par univers</span><a href="univers/parfums.html">Parfums</a><a href="univers/parfums-en-decant.html">Parfums en décant</a><a href="univers/montres.html">Montres</a><a href="univers/lunettes.html">Lunettes</a><a href="univers/sacs-et-bagagerie.html">Sacs et bagagerie</a><a href="univers/bijoux.html">Bijoux</a></p>
+        <p><span>Par univers</span><a href="univers/parfums.html">Parfums</a><a href="univers/parfums-femme.html">Parfums femme</a><a href="univers/parfums-homme.html">Parfums homme</a><a href="univers/parfums-en-decant.html">Parfums en décant</a><a href="univers/montres.html">Montres</a><a href="univers/lunettes.html">Lunettes</a><a href="univers/sacs-et-bagagerie.html">Sacs et bagagerie</a><a href="univers/bijoux.html">Bijoux</a></p>
       </nav>
     </section>
 
@@ -223,7 +231,7 @@
       <h2>Comment commander</h2>
       <ol class="etapes">
         <li><h3><span>1.</span> Choisissez</h3><p>Un article du catalogue, ou la photo d'un modèle que vous cherchez.</p></li>
-        <li><h3><span>2.</span> Écrivez-nous</h3><p>Sur WhatsApp ou au <a href="tel:+213559809072">0559 809 072</a> : nous confirmons la disponibilité et le prix.</p></li>
+        <li><h3><span>2.</span> Écrivez-nous</h3><p>Sur WhatsApp ou au <a href="tel:+213559809072">0559 809 072</a> : nous confirmons la disponibilité et le prix.</p></li>
         <li><h3><span>3.</span> Récupérez</h3><p>À la boutique de Hydra, du samedi au jeudi de 10&nbsp;h à 22&nbsp;h, le vendredi de 17&nbsp;h à 23&nbsp;h.</p></li>
       </ol>
     </section>
@@ -232,18 +240,19 @@
     <section class="guides" id="guides">
       <h2>Guides</h2>
       <div class="guides-liste courte" id="guides-liste">
-        <a class="guide" href="guides/reconnaitre-produit-original.html"><span class="guide-cat">Authenticité</span><h3>Comment reconnaître un produit original</h3><p>Parfums, montres, lunettes, sacs : les points à vérifier avant d'acheter.</p></a>
+        <a class="guide" href="guides/reconnaitre-produit-original.html"><span class="guide-cat">Authenticité</span><h3>Comment reconnaître un produit original</h3><p>Parfums, montres, lunettes, sacs : les points à vérifier avant d'acheter.</p></a>
         <a class="guide" href="guides/parfum-en-decant.html"><span class="guide-cat">Parfums</span><h3>Le parfum en décant&nbsp;: tester avant d'acheter</h3><p>Porter un parfum de niche plusieurs jours avant le grand flacon.</p></a>
         <a class="guide" href="guides/investir-dans-l-horlogerie.html"><span class="guide-cat">Horlogerie</span><h3>Investir dans l'horlogerie&nbsp;: ce qu'il faut savoir</h3><p>Ce qui fait la valeur d'une montre, et les risques à connaître.</p></a>
-        <a class="guide" href="guides/eau-de-toilette-eau-de-parfum-extrait.html"><span class="guide-cat">Parfums</span><h3>Eau de toilette, eau de parfum ou extrait&nbsp;?</h3><p>Concentration, tenue, sillage : laquelle choisir.</p></a>
-        <a class="guide" href="guides/conserver-ses-parfums.html"><span class="guide-cat">Parfums</span><h3>Bien conserver ses parfums sous le climat d'Alger</h3><p>Chaleur, lumière, voiture en été : les bons réflexes.</p></a>
+        <a class="guide" href="guides/prix-d-un-parfum.html"><span class="guide-cat">Parfums</span><h3>Prix d'un parfum&nbsp;: ce qui le fait varier</h3><p>Taille, concentration, coffret, et le prix trop bas qui doit alerter.</p></a>
+        <a class="guide" href="guides/eau-de-toilette-eau-de-parfum-extrait.html"><span class="guide-cat">Parfums</span><h3>Eau de toilette, eau de parfum ou extrait&nbsp;?</h3><p>Concentration, tenue, sillage : laquelle choisir.</p></a>
+        <a class="guide" href="guides/conserver-ses-parfums.html"><span class="guide-cat">Parfums</span><h3>Bien conserver ses parfums sous le climat d'Alger</h3><p>Chaleur, lumière, voiture en été : les bons réflexes.</p></a>
         <a class="guide" href="guides/parfums-de-niche.html"><span class="guide-cat">Parfums</span><h3>Parfums de niche&nbsp;: de quoi parle&#8209;t&#8209;on&nbsp;?</h3><p>Ce qui distingue ces maisons, et comment les découvrir.</p></a>
         <a class="guide" href="guides/entretenir-montre-automatique.html"><span class="guide-cat">Horlogerie</span><h3>Entretenir une montre automatique</h3><p>Remontage, date, aimants, étanchéité, révision.</p></a>
         <a class="guide" href="guides/lunettes-forme-du-visage.html"><span class="guide-cat">Lunettes</span><h3>Choisir ses lunettes de soleil selon son visage</h3><p>La bonne monture, la bonne taille, la bonne protection.</p></a>
         <a class="guide" href="guides/or-plaque-acier-bijoux.html"><span class="guide-cat">Bijoux</span><h3>Or massif, plaqué or ou acier&nbsp;: bien choisir un bijou</h3><p>Carats, poinçons, durabilité et entretien.</p></a>
-        <a class="guide" href="guides/idees-cadeaux-luxe.html"><span class="guide-cat">Cadeaux</span><h3>Idées de cadeaux de luxe pour toutes les occasions</h3><p>Mariage, fête, anniversaire : nos idées pour viser juste.</p></a>
+        <a class="guide" href="guides/idees-cadeaux-luxe.html"><span class="guide-cat">Cadeaux</span><h3>Idées de cadeaux de luxe pour toutes les occasions</h3><p>Mariage, fête, anniversaire : nos idées pour viser juste.</p></a>
       </div>
-      <button type="button" class="btn btn-trait guides-plus" id="guides-plus">Voir les 7 autres guides</button>
+      <button type="button" class="btn btn-trait guides-plus" id="guides-plus">Voir les 8 autres guides</button>
     </section>
 
     <!-- VISITE 3D : à activer quand le modèle Matterport de la boutique existe.
@@ -257,7 +266,7 @@
     <section class="faq" id="faq">
       <div class="faq-intro">
         <h2>Questions fréquentes</h2>
-        <p>Une autre question ? Écrivez-nous, nous répondons sur WhatsApp.</p>
+        <p>Une autre question ? Écrivez-nous, nous répondons sur WhatsApp.</p>
         <a class="btn js-wa" href="https://wa.me/213559809072?text=Bonjour%20Maison%202K%2C%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>Écrire sur WhatsApp</a>
       </div>
       <div class="faq-liste">
@@ -271,11 +280,11 @@
         </details>
         <details>
           <summary>Comment connaître le prix d'un article&nbsp;?</summary>
-          <p>Envoyez le nom ou la photo de l'article sur WhatsApp au 0559 809 072 : nous vous répondons avec le prix et la disponibilité.</p>
+          <p>Envoyez le nom ou la photo de l'article sur WhatsApp au 0559 809 072 : nous vous répondons avec le prix et la disponibilité.</p>
         </details>
         <details>
           <summary>Quelles marques trouve-t-on chez Maison 2K&nbsp;?</summary>
-          <p>Des parfums Chanel, Dior, Creed, Kilian et Tom Ford, des montres Cartier, Rolex et Michael Kors, des lunettes Cartier, Celine et Prada, des sacs et de la maroquinerie Louis Vuitton, Dior, Yves Saint Laurent et Burberry, ainsi que des bijoux. Le stock évolue : demandez un modèle précis sur WhatsApp.</p>
+          <p>Des parfums Chanel, Dior, Creed, Kilian et Tom Ford, des montres Cartier, Rolex et Michael Kors, des lunettes Cartier, Celine et Prada, des sacs et de la maroquinerie Louis Vuitton, Dior, Yves Saint Laurent et Burberry, ainsi que des bijoux. Le stock évolue : demandez un modèle précis sur WhatsApp.</p>
         </details>
         <details>
           <summary>Vendez-vous des parfums en décant&nbsp;?</summary>
@@ -283,7 +292,7 @@
         </details>
         <details>
           <summary>Un modèle n'est pas sur le site, pouvez-vous le trouver&nbsp;?</summary>
-          <p>Envoyez sa photo sur WhatsApp au 0559 809 072 : nous vous indiquons s'il est disponible et à quel prix.</p>
+          <p>Envoyez sa photo sur WhatsApp au 0559 809 072 : nous vous indiquons s'il est disponible et à quel prix.</p>
         </details>
         <!-- À ajouter quand les infos sont connues : « Livrez-vous ? » (zones, délais, frais) et « Quels moyens de paiement acceptez-vous ? ». Format : <details><summary>Question</summary><p>Réponse</p></details> -->
       </div>
@@ -637,7 +646,7 @@ function afficher(anime) {
         <div class="ph produit-photo">${p.photo ? `<img ${photoListe(p)} alt="${esc([p.marque, p.nom].filter(ok).join(' '))} : ${esc((p.type || LIBELLES[p.cat] || 'Article').toLowerCase())} en vente chez Maison 2K, Hydra" loading="lazy" decoding="async">` : `<span>${LIBELLES[p.cat] || ''}</span>`}</div>
         ${ok(p.marque) && ok(p.nom) ? `<p class="produit-marque">${esc(p.marque)}</p>` : ''}
         <h3>${esc(ok(p.nom) ? p.nom : p.marque)}</h3>
-        ${p.desc ? `<p class="produit-desc">${esc(p.desc)}</p>` : ''}
+        ${p.desc ? `<p class="produit-desc">${esc(p.desc).replace(/ (?=[:;?!»])/g, '\u00a0')}</p>` : ''}
         ${p.prix ? `<p class="produit-prix">${esc(p.prix)} DA</p>` : ''}
       </a>
       <button type="button" class="produit-ajout" aria-haspopup="dialog" data-cle="${esc(cleProduit(p))}">${libelle(p)}</button>
@@ -912,11 +921,17 @@ document.querySelectorAll('.tuile, .puce, .niche').forEach(t => t.addEventListen
 lireAdresse();
 afficher();
 completer(); montrerOnglet();
-// Retour depuis une fiche : quand l'adresse finit par #catalogue, l'iPhone revient en haut du catalogue ; on le remet à sa place
+// Retour depuis une fiche : quand l'adresse finit par #catalogue, l'iPhone revient en haut du catalogue, parfois un peu après le chargement ;
+// on le remet à sa place, sauf si le visiteur a déjà bougé la page
 addEventListener('pagehide', () => { try { sessionStorage.setItem('maison2k-place', JSON.stringify([location.href, scrollY])); } catch (e) {} });
 try {
   const [adresseQuittee, y] = JSON.parse(sessionStorage.getItem('maison2k-place')) || [], [entree] = performance.getEntriesByType('navigation');
-  if (location.hash && adresseQuittee === location.href && entree && entree.type === 'back_forward') addEventListener('load', () => setTimeout(() => scrollTo({ top: y, behavior: 'instant' })));
+  if (location.hash && adresseQuittee === location.href && entree && entree.type === 'back_forward') {
+    let libre = true;
+    ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(g => addEventListener(g, () => { libre = false; }, { once: true, passive: true }));
+    const remettre = () => { if (libre && Math.abs(scrollY - y) > 20) scrollTo({ top: y, behavior: 'instant' }); };
+    addEventListener('load', () => [0, 250, 700, 1400].forEach(d => setTimeout(remettre, d)));
+  }
 } catch (e) {}
 const revoirRecherche = () => { if (typeof Recherche !== 'undefined') Recherche.revoir(); };   // si le tiroir est déjà ouvert
 // Nouveautés de la boutique : la liste est relue à chaque visite, la page ne bouge que si elle a changé
