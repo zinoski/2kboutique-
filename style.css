@@ -199,9 +199,9 @@ p{max-width:65ch}
 .produit{display:flex;flex-direction:column}.produit-lien{flex:1}
 .produit-desc{margin-top:6px;font-size:.9rem;line-height:1.5;color:var(--texte-2)}
 .stock{margin-top:10px;font-size:.95rem;color:var(--texte)}   /* mot noté dans le CRM (stock.js) */
+.prix{margin-top:10px;font-size:1.05rem;font-weight:700;color:var(--texte);font-variant-numeric:tabular-nums}.prix+.stock{margin-top:2px}   /* prix noté dans le CRM (stock.js) */
 .voir-plus{margin:48px 0 0;display:flex}
 .voir-plus[hidden]{display:none}
-.produit-prix{color:var(--texte-2);font-variant-numeric:tabular-nums}
 .produit-cta{display:inline-block;margin-top:8px;font-size:.92rem;font-weight:700;color:var(--lien)}
 @media (hover:hover){.produit-lien:hover .produit-cta{color:var(--accent-texte)}}
 .vide{grid-column:1/-1;color:var(--texte-2)}
@@ -530,6 +530,7 @@ html.panier-ouvert{overflow:hidden}
 .recherche-article img{display:block;width:64px;height:80px;object-fit:cover;background:var(--surface-ph)}
 .recherche-article .produit-marque{display:block}
 .recherche-article b{display:block;margin-top:2px;line-height:1.35}
+.recherche-article .prix{display:block;margin:2px 0 0;font-size:.95rem}
 .recherche-article .stock{display:block;margin:2px 0 0;font-size:.88rem;color:var(--texte-2)}
 @media (hover:hover){.recherche-article:hover b{color:var(--accent-texte)}}
 .recherche-corps .btn{width:100%;margin-top:20px}
@@ -581,7 +582,8 @@ html.panier-ouvert{overflow:hidden}
 @media (hover:hover){.partager:hover{border-color:var(--filet);color:var(--accent-texte)}.fiche-texte .produit-marque a:hover,.fiche-infos a:hover,.fiche-retrait a:hover{color:var(--accent-texte)}}
 .fiche-desc{max-width:46ch;font-size:1.05rem;line-height:1.6;color:var(--texte-2)}
 .fiche-texte .stock{margin:-6px 0 16px;font-size:1.05rem}
-.fiche-texte:has(.fiche-avis:not([hidden])) .stock{display:none}   /* retiré du site : « n'est plus disponible » suffit */
+.fiche-texte .prix{margin:-2px 0 16px;font-size:1.5rem}.fiche-texte .prix+.stock{margin-top:-10px}
+.fiche-texte:has(.fiche-avis:not([hidden])) :is(.stock,.prix){display:none}   /* retiré du site : « n'est plus disponible » suffit */
 .fiche-infos{margin:28px 0 0;border-top:1px solid var(--trait)}
 .fiche-infos div{display:grid;grid-template-columns:9.5em 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--trait)}
 .fiche-infos dt{color:var(--texte-3)}

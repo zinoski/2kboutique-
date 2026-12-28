@@ -198,7 +198,7 @@ const Recherche = (() => {
     return pris;
   }
   const nombre = n => n + (n > 1 ? ' articles' : ' article');
-  const stock = p => { const m = typeof Stock !== 'undefined' && Stock.mot(p.distant || fichier(p)); return m ? `<span class="stock">${m}</span>` : ''; };   // Disponible, Sur commande ou Épuisé, noté dans le CRM
+  const stock = p => { const m = typeof Stock !== 'undefined' && Stock.mot(p.distant || fichier(p)); const n = typeof Stock !== 'undefined' && Stock.prix && Stock.prix(p.distant || fichier(p)); return (n ? `<span class="prix">${Stock.da(n)}</span>` : '') + (m ? `<span class="stock">${m}</span>` : ''); };   // Disponible, Sur commande ou Épuisé, noté dans le CRM
   const ligne = p => `<li><a class="recherche-article" href="${esc(lien(p))}"><img src="${esc(vignette(p))}" alt="" width="64" height="80" loading="lazy" decoding="async">
     <span><span class="produit-marque">${esc(ok(p.marque) && ok(p.nom) ? p.marque : p.type || LIBELLES[p.cat])}</span><b>${esc(ok(p.nom) ? p.nom : p.marque)}</b>${stock(p)}</span></a></li>`;
   // garder : la boutique a répondu pendant la lecture, la liste reste à la même hauteur

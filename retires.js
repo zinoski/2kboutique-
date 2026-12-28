@@ -27,6 +27,7 @@ const Retires = (() => {
     avis.hidden = !parti; ajout.hidden = parti;
     prix.textContent = parti ? 'Demander un article proche' : 'Demander le prix';
     prix.href = parti ? prix.dataset.lien.replace(/text=.*/, 'text=' + encodeURIComponent('Bonjour Maison 2K, je cherche un article proche de celui-ci : ' + document.title.split(' | ')[0])) : prix.dataset.lien;
+    if (typeof Stock !== 'undefined') Stock.appliquer();   // le bouton d'un article dont le prix est affiché
   }
   if (document.querySelector('main.page-univers')) { appliquer(lire()); charger().then(r => r && appliquer(r)); }
   return { lire, charger };

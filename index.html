@@ -70,7 +70,7 @@
     "mainEntity": [
       { "@type": "Question", "name": "Où se trouve la boutique ?", "acceptedAnswer": { "@type": "Answer", "text": "Au 47 Bd Mohamed Saïd Hamdine, à Hydra (Alger)." } },
       { "@type": "Question", "name": "Quels sont les horaires ?", "acceptedAnswer": { "@type": "Answer", "text": "Du samedi au jeudi de 10 h à 22 h. Le vendredi de 17 h à 23 h." } },
-      { "@type": "Question", "name": "Comment connaître le prix d'un article ?", "acceptedAnswer": { "@type": "Answer", "text": "Envoyez le nom ou la photo de l'article sur WhatsApp au 0559 809 072 : nous vous répondons avec le prix et la disponibilité." } },
+      { "@type": "Question", "name": "Comment connaître le prix d'un article ?", "acceptedAnswer": { "@type": "Answer", "text": "Quand il est noté, le prix est affiché sous l'article. Sinon, envoyez le nom ou la photo de l'article sur WhatsApp au 0559 809 072 : nous vous répondons avec le prix et la disponibilité." } },
       { "@type": "Question", "name": "Quelles marques trouve-t-on chez Maison 2K ?", "acceptedAnswer": { "@type": "Answer", "text": "Des parfums Chanel, Dior, Creed, Kilian et Tom Ford, des montres Cartier, Rolex et Michael Kors, des lunettes Cartier, Celine et Prada, des sacs et de la maroquinerie Louis Vuitton, Dior, Yves Saint Laurent et Burberry, ainsi que des bijoux. Le stock évolue : demandez un modèle précis sur WhatsApp." } },
       { "@type": "Question", "name": "Vendez-vous des parfums en décant ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, Maison 2K propose des parfums en décant, pour tester un parfum plusieurs jours avant d'acheter le grand flacon. Demandez les parfums disponibles et les prix sur WhatsApp au 0559 809 072." } },
       { "@type": "Question", "name": "Un modèle n'est pas sur le site, pouvez-vous le trouver ?", "acceptedAnswer": { "@type": "Answer", "text": "Envoyez sa photo sur WhatsApp au 0559 809 072 : nous vous indiquons s'il est disponible et à quel prix." } },
@@ -86,7 +86,7 @@
   <link rel="apple-touch-icon" href="images/icone-180.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css?v=2a5a570">
+  <link rel="stylesheet" href="style.css?v=5d254f2">
 </head>
 <body>
 
@@ -298,7 +298,7 @@
         </details>
         <details>
           <summary>Comment connaître le prix d'un article&nbsp;?</summary>
-          <p>Envoyez le nom ou la photo de l'article sur WhatsApp au 0559 809 072 : nous vous répondons avec le prix et la disponibilité.</p>
+          <p>Quand il est noté, le prix est affiché sous l'article. Sinon, envoyez le nom ou la photo de l'article sur WhatsApp au 0559 809 072 : nous vous répondons avec le prix et la disponibilité.</p>
         </details>
         <details>
           <summary>Quelles marques trouve-t-on chez Maison 2K&nbsp;?</summary>
@@ -393,7 +393,7 @@ const WHATSAPP = '213559809072';
 // CATALOGUE : un bloc { } par article réel de la boutique.
 // cat : parfums | montres | lunettes | bijoux | sacs (sacs et bagagerie)
 // photo : fichier dans le dossier images/ (laisser '' tant qu'il n'y a pas de photo)
-// prix : laisser '' pour afficher « Prix sur demande »
+// prix : ne plus remplir ici, il se note dans le CRM (stock.js) ; sans prix noté, « Demander le prix »
 // ancienne : ancienne photo de la boutique, retirée du site (à remettre dans photo pour réafficher l'article)
 // genre : femme | homme | mixte (facultatif ; vide = visible seulement dans « Tous »)
 // type : nature de l'article si « Sac » ne convient pas (Portefeuille, Ceinture…) ; facultatif
@@ -672,7 +672,6 @@ function afficher(anime) {
         ${ok(p.marque) && ok(p.nom) ? `<p class="produit-marque">${esc(p.marque)}</p>` : ''}
         <h3>${esc(ok(p.nom) ? p.nom : p.marque)}</h3>
         ${p.desc ? `<p class="produit-desc">${esc(p.desc).replace(/ (?=[:;?!»])/g, '\u00a0')}</p>` : ''}
-        ${p.prix ? `<p class="produit-prix">${esc(p.prix)} DA</p>` : ''}
       </a>
       <button type="button" class="produit-ajout" aria-haspopup="dialog" data-cle="${esc(cleProduit(p))}">${libelle(p)}</button>
     </article>`).join('') || rien();
@@ -686,7 +685,8 @@ function afficher(anime) {
 // Pas de paiement en ligne : la boutique confirme disponibilité et prix, retrait à Hydra.
 // ----------------------------------------------------------------------
 // Sans prix affiché, le bouton annonce une demande de prix, pas un achat
-const libelle = p => p.prix ? 'Ajouter à ma sélection' : 'Demander le prix';
+const prixDe = p => Stock.prix ? Stock.prix(p.distant || slug(p)) : null;   // noté dans le CRM ; Stock.prix absent : ancien stock.js encore en mémoire
+const libelle = p => prixDe(p) ? 'Ajouter à ma sélection' : 'Demander le prix';
 function cleProduit(p) { return [p.cat, p.marque, p.nom].join('|'); }
 const Panier = (() => {
   const CLE = 'maison2k-panier';
@@ -694,7 +694,6 @@ const Panier = (() => {
   const btn = document.getElementById('panier-btn'), nb = document.getElementById('panier-nb');
   const annonce = document.getElementById('panier-annonce');
   const nomDe = p => [p.marque, p.nom].filter(ok).join(' ') || LIBELLES[p.cat] || 'Article';
-  const prixDe = p => { const n = parseInt(String(p.prix).replace(/\D/g, ''), 10); return isNaN(n) ? null : n; };
   const avecStock = (p, prix) => { const m = Stock.mot(p.distant || slug(p)); return m ? `${m}, ${prix[0].toLowerCase()}${prix.slice(1)}` : prix; };
   const da = n => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' DA';
   let items = [];
@@ -968,7 +967,7 @@ Promise.all([Nouveautes.charger(), Retires.charger()]).then(([ajouts, retires]) 
   VISIBLES.splice(0, VISIBLES.length, ...l.filter(p => p.photo));
   nombres(); Panier.revoir(); lireAdresse(); afficher(); revoirRecherche();
 });
-Stock.charger().then(r => { if (r) { Stock.appliquer(); Panier.revoir(); revoirRecherche(); } });   // le mot « Disponible », « Sur commande » ou « Épuisé », noté dans le CRM
+Stock.charger().then(r => { if (r) { Stock.appliquer(); Panier.revoir(); revoirRecherche(); } });   // le mot « Disponible », « Sur commande » ou « Épuisé », et le prix, notés dans le CRM
 if (location.hash === '#panier') Panier.ouvrir();   // « Voir ma sélection » depuis une fiche
 document.querySelectorAll('.k2').forEach(k => k.innerHTML = '<span>' + 'K2'.repeat(200) + '</span>');
 document.getElementById('guides-plus').addEventListener('click', e => {
