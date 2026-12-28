@@ -725,6 +725,19 @@ html:not([data-theme]) :is(.theme-btn,.recherche-btn,.chercher,.partager){displa
   .header .panier-btn,.theme-btn,.menu-btn{width:40px;height:40px}
 }
 
+/* ---------- Avis Google : bandeau rouge, le même dans les deux versions ---------- */
+.avis{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center;padding:var(--section) var(--marge);background:var(--rouge);color:var(--alabastre);--cadre:var(--alabastre)}
+.avis figure{margin:0}
+.avis blockquote{margin:0;font-family:Marcellus,Georgia,serif;font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.2;text-wrap:balance}
+.avis figcaption{margin-top:20px;font-size:.95rem}
+.avis h2{color:var(--alabastre);font-size:clamp(1.5rem,2vw,1.9rem);margin-bottom:12px}
+.avis-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:28px}
+.avis .btn.btn-trait{background:var(--alabastre);color:var(--noir)}
+@media (hover:hover){.avis .btn.btn-trait:hover{background:#fff;color:var(--noir)}.avis-lien:hover{color:#fff;text-decoration-color:currentColor}}
+.avis .btn.btn-trait:active{background:#CCD4C8;color:var(--noir)}
+.avis-lien{display:inline-flex;align-items:center;min-height:44px;color:var(--alabastre)}
+@media (max-width:860px){.avis{grid-template-columns:1fr}}
+
 /* ---------- Version claire : le même site, seules les couleurs changent ----------
    Le noir devient ivoire, les gris foncés deviennent champagne ou pierre, le texte devient brun. Le rouge de la charte ne bouge pas.
    Règle : ici, que des couleurs. Toute mise en page se règle plus haut, pour que les deux versions restent identiques.
